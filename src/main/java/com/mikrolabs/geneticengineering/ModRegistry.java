@@ -19,6 +19,10 @@ import com.mikrolabs.geneticengineering.item.ChaperoneItem;
 import com.mikrolabs.geneticengineering.item.ModifierItem;
 import com.mikrolabs.geneticengineering.item.SequenceItem;
 import com.mikrolabs.geneticengineering.item.SerumItem;
+import com.mikrolabs.geneticengineering.machine.MachineBlock;
+import com.mikrolabs.geneticengineering.machine.MachineBlockEntity;
+import com.mikrolabs.geneticengineering.machine.MachineKind;
+import com.mikrolabs.geneticengineering.machine.MachineMenu;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -26,10 +30,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -39,8 +48,11 @@ import net.neoforged.neoforge.registries.datamaps.DataMapType;
 public final class ModRegistry {
     private static final String ID = GeneticEngineering.MOD_ID;
 
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ID);
@@ -57,6 +69,15 @@ public final class ModRegistry {
     public static final Supplier<AttachmentType<Genome>> GENOME = ATTACHMENTS.register("genome",
             () -> AttachmentType.builder(() -> Genome.EMPTY).serialize(Genome.MAP_CODEC)
                     .sync((holder, to) -> holder == to, ByteBufCodecs.fromCodec(Genome.CODEC)).build());
+
+    // --- machines -------------------------------------------------------------------------------------------------
+    public static final DeferredBlock<MachineBlock> EXTRACTOR = machine(MachineKind.EXTRACTOR);
+    public static final DeferredBlock<MachineBlock> SEQUENCER = machine(MachineKind.SEQUENCER);
+    public static final DeferredBlock<MachineBlock> SYNTHESIZER = machine(MachineKind.SYNTHESIZER);
+
+    public static final Supplier<BlockEntityType<MachineBlockEntity>> MACHINE_BE = BLOCK_ENTITIES.register("machine",
+            () -> new BlockEntityType<>(MachineBlockEntity::new, EXTRACTOR.get(), SEQUENCER.get(), SYNTHESIZER.get()));
+    public static final Supplier<MenuType<MachineMenu>> MACHINE_MENU = MENUS.register("machine", () -> IMenuTypeExtension.create(MachineMenu::new));
 
     // --- items ----------------------------------------------------------------------------------------------------
     public static final Map<Amino, DeferredItem<AminoItem>> AMINOS = new EnumMap<>(Amino.class);
@@ -97,7 +118,7 @@ public final class ModRegistry {
 
     // --- creative tab ---------------------------------------------------------------------------------------------
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.geneticengineering")).icon(() -> AMPOULE.get().getDefaultInstance())
+            .title(Component.translatable("itemGroup.geneticengineering")).icon(() -> SYNTHESIZER.asItem().getDefaultInstance())
             .displayItems((params, out) -> {
                 ITEMS.getEntries().forEach(h -> {
                     if (h.get() != AMPOULE.get() && h.get() != SEQUENCE_ITEM.get()) out.accept(h.get());
@@ -112,11 +133,19 @@ public final class ModRegistry {
 
     private ModRegistry() {}
 
+    private static DeferredBlock<MachineBlock> machine(MachineKind kind) {
+        DeferredBlock<MachineBlock> block = BLOCKS.registerBlock(kind.id(), p -> new MachineBlock(kind, p),
+                p -> p.strength(3.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()
+                        .lightLevel(s -> s.getValue(MachineBlock.LIT) ? 7 : 0));
+        ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
     private static DeferredHolder<SoundEvent, SoundEvent> sound(String name) {
         return SOUNDS.register(name, SoundEvent::createVariableRangeEvent);
     }
 
     static void register(IEventBus bus) {
-        List.of(ITEMS, COMPONENTS, SOUNDS, TABS, ATTACHMENTS).forEach(r -> r.register(bus));
+        List.of(BLOCKS, ITEMS, COMPONENTS, BLOCK_ENTITIES, MENUS, SOUNDS, TABS, ATTACHMENTS).forEach(r -> r.register(bus));
     }
 }
