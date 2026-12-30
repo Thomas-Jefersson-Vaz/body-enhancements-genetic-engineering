@@ -1,0 +1,13 @@
+{
+  "item_settings": {
+    "display_name": {
+      "translate": "item.geneticengineering.guide"
+    },
+    "tooltip_lines": [
+      {
+        "translate": "item.geneticengineering.guide.desc",
+        "color": "gray"
+      }
+    ]
+  }
+}
