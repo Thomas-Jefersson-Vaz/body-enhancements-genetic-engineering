@@ -35,6 +35,11 @@ for name, h in AMINO.items():
         elif r == 1: d.rectangle([x - 1, y - 1, x + 1, y + 1], fill=mix(c, .75)); d.point([(x, y), (x - 1, y - 1)], fill=mix(c, 1.3))
         else: d.point((x, y), fill=mix(c, 1.2))
     save(im, f'item/{name}_amino')
+for level in (2, 3):  # one pip per level, top left: the game writes the stack count at the bottom right
+    im = Image.new('RGBA', (16, 16)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 3 * level, 3], fill=OUT)
+    for i in range(level): d.rectangle([1 + 3 * i, 1, 2 + 3 * i, 2], fill=(255, 214, 92) if level == 3 else (222, 230, 238))
+    save(im, f'item/level_{level}')
 
 G, L, W = (196, 222, 226), (236, 248, 250), (140, 168, 178)
 ampoule = ['.............oo.', '............osso', '...........ossso', '..........ooso..', '.........ogoo...', '........oghgo...', '.......oghggo...', '......ogh.go....',
@@ -56,6 +61,12 @@ def card(accent, glyph=None):
             d.point((a, y), fill=accent); d.point((b, y), fill=mix(accent, 1.35))
     else: d.rectangle([5, 6, 10, 11], outline=(74, 94, 112))
     return im
+book = card((84, 214, 168)); d = ImageDraw.Draw(book)  # guide: the helix on a purple cover, with pages on the right
+for y in range(16):
+    for x in range(16):
+        if book.getpixel((x, y))[:3] == (38, 50, 62): book.putpixel((x, y), (74, 48, 112, 255))
+d.rectangle([3, 2, 12, 3], fill=(98, 66, 146)); d.rectangle([3, 13, 11, 13], fill=(226, 222, 204)); d.rectangle([12, 4, 12, 13], fill=(226, 222, 204)); d.line([3, 2, 3, 13], fill=(52, 32, 82)); d.rectangle([5, 14, 10, 14], fill=OUT)
+save(book, 'item/guide')
 save(card(None), 'item/blank_template'); save(card((84, 214, 168)), 'item/sequence')
 
 TIER = [0xA9B4BE, 0xF0913A, 0xA06BE0, 0xF2C230, 0x36C7B0, 0xB455E8]
