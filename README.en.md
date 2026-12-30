@@ -25,4 +25,4 @@ To install, copy the `.jar` into the `mods` folder of your ATM11 instance. On a 
 
 Version 0.1.1. It builds on NeoForge 26.1.2, passes the automated server tests and was tested on the client inside ATM11 1.0.0. Multiplayer **still needs testing**; see [the changelog](docs/en/CHANGELOG.md).
 
-MIT license. Original code, textures and sounds.
+MIT license. Original code, textures and sounds, made with the help of an AI assistant (Claude).

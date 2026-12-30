@@ -25,4 +25,4 @@ Para instalar, copie o `.jar` para a pasta `mods` da instância do ATM11. Em ser
 
 Versão 0.1.1. Compila no NeoForge 26.1.2, passa nos testes automáticos do servidor e foi testado no cliente dentro do ATM11 1.0.0. O multiplayer **ainda precisa de teste**; veja `CHANGELOG.md`.
 
-Licença MIT. Código, texturas e sons originais.
+Licença MIT. Código, texturas e sons originais, feitos com a ajuda de um assistente de IA (Claude).
