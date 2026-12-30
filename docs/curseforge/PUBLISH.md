@@ -23,7 +23,7 @@ Everything the forms ask for. The page has to be in English, so this folder has 
 
 ## Modrinth
 
-Project: https://modrinth.com/project/body-enhancements-genetic-engineering. It is a **private draft, not submitted for review**. Rule 6.2 of the [content rules](https://modrinth.com/legal/rules) forbids public projects whose contents are "primarily or entirely a product of AI output", and AI-made icons. Ask Modrinth support before submitting, and never understate the AI use to pass the review.
+Project: https://modrinth.com/project/body-enhancements-genetic-engineering. **Submitted for review on 2026-12-30, with the AI disclosure on.** It may be rejected: rule 6.2 of the [content rules](https://modrinth.com/legal/rules) forbids public projects whose contents are "primarily or entirely a product of AI output", and AI-made icons. Never understate the AI use to pass the review.
 
 Same name, summary, logo, license, links, file and changelog, but as Beta. What else differs:
 
