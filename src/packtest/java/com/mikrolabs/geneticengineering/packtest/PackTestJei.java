@@ -30,6 +30,10 @@ public final class PackTestJei implements IModPlugin {
         return runtime.getRecipeManager().getRecipeType(GeneticEngineering.id(name), Display.class).orElseThrow();
     }
 
+    static boolean lists(ItemStack stack) {
+        return runtime.getIngredientManager().getAllIngredients(mezz.jei.api.constants.VanillaTypes.ITEM_STACK).stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s, stack));
+    }
+
     /** What an encoder would write in the pattern for the synthesis of this protein. */
     static List<ItemStack> synthesis(Identifier protein, RecipeIngredientRole role) {
         var recipes = runtime.getRecipeManager();

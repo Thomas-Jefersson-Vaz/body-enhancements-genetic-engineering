@@ -17,6 +17,9 @@ import com.enderio.enderio.content.conduits.type.item.ItemConduitConnectionConfi
 import com.mikrolabs.geneticengineering.GeneticEngineering;
 import com.mikrolabs.geneticengineering.ModRegistry;
 import com.mikrolabs.geneticengineering.core.Amino;
+import com.mikrolabs.geneticengineering.data.Genome;
+import com.mikrolabs.geneticengineering.data.ProteinData;
+import com.mikrolabs.geneticengineering.item.AmpouleItem;
 import com.mikrolabs.geneticengineering.item.SequenceItem;
 import com.mikrolabs.geneticengineering.machine.Face;
 import com.mikrolabs.geneticengineering.machine.MachineBlockEntity;
@@ -34,6 +37,8 @@ import appeng.api.stacks.GenericStack;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
 import de.maxhenkel.pipez.blocks.PipeBlock;
+import guideme.Guides;
+import guideme.compiler.ParsedGuidePage;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,6 +49,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -51,6 +57,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -58,7 +65,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 /** Real networks from AE2, Pipez and Ender IO around our machines. */
 final class PackChecks {
-    private static final Identifier SUCRASE = GeneticEngineering.id("sucrase");
+    private static final Identifier SUCRASE = GeneticEngineering.id("sucrase"), GUIDE = GeneticEngineering.id("guide");
     private static final int AMPOULES = 4, IRON = 8, GOLD = 5;
     static final BlockPos AE2 = ORIGIN.offset(0, 0, 4), PIPEZ = ORIGIN.offset(0, 0, 9), ENDERIO = ORIGIN.offset(0, 0, 14);
     private static final BlockPos PROVIDER = AE2.east(3), SYNTHESIZER = AE2.east(4);
@@ -70,8 +77,26 @@ final class PackChecks {
     private PackChecks() {}
 
     static void schedule() {
-        server("go to the test area", 0, p -> p.teleportTo(p.level(), ORIGIN.getX() + 2.5, ORIGIN.getY(), ORIGIN.getZ() + .5, Set.of(), 0, 10, true));
+        server("go to the test area", 0, p -> {
+            p.level().getGameRules().set(GameRules.SPAWN_MOBS, false, p.level().getServer()); // a slime killed the test player once
+            p.teleportTo(p.level(), ORIGIN.getX() + 2.5, ORIGIN.getY(), ORIGIN.getZ() + .5, Set.of(), 0, 10, true);
+        });
         client("JEI recipe", 60, PackChecks::jei);
+        server("take an Extractor", 1, p -> p.getInventory().add(new ItemStack(ModRegistry.EXTRACTOR.get())));
+        server("guide book", 20, p -> check("The first Extractor gives the guide book, once", p.getInventory().countItem(ModRegistry.GUIDE.get()) == 1,
+                p.getInventory().countItem(ModRegistry.GUIDE.get())));
+        client("guide in JEI", 1, () -> check("JEI lists the guide book with this mod", PackTestJei.lists(new ItemStack(ModRegistry.GUIDE.get())), ""));
+        server("inject twice", 1, p -> {
+            p.setData(ModRegistry.GENOME, new Genome(2, List.of()));
+            for (int i = 0; i < 2; i++) AmpouleItem.create(ProteinData.of(GeneticEngineering.id("levitin"), 1), 0).finishUsingItem(p.level(), p);
+        });
+        server("stacked Levitin", 40, p -> {
+            check("Two ampoules make Levitin II, with 75% less fall damage", Math.abs(p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER) - .25) < 1e-6, p.getData(ModRegistry.GENOME));
+            p.setData(ModRegistry.GENOME, Genome.EMPTY);
+        });
+        elements();
+        PackProteins.schedule();
+        client("guide pages", 1, PackChecks::guidePages);
         server("build AE2", 1, PackChecks::buildAe2);
         server("build Pipez", 1, p -> buildLine(p, PIPEZ, new ItemStack(item("pipez:item_pipe")), new ItemStack(item("pipez:energy_pipe"))));
         server("build Ender IO", 1, p -> buildLine(p, ENDERIO, conduit(p.level(), "enderio:item"), conduit(p.level(), "enderio:energy")));
@@ -95,6 +120,58 @@ final class PackChecks {
         ingredients = PackTestJei.synthesis(SUCRASE, RecipeIngredientRole.INPUT);
         ampoule = PackTestJei.synthesis(SUCRASE, RecipeIngredientRole.OUTPUT).getFirst();
         check("JEI gives pattern encoders only amino acids", ingredients.size() == 2 && ingredients.stream().noneMatch(s -> s.has(ModRegistry.SEQUENCE.get())), ingredients);
+    }
+
+    // --- fire, water and sight proteins, on a real player in survival ---------------------------------------------------
+
+    private static net.minecraft.world.entity.animal.pig.Pig pig;
+
+    static void express(ServerPlayer p, String... proteins) {
+        p.setData(ModRegistry.GENOME, new Genome(6, java.util.Arrays.stream(proteins).map(n -> new Genome.Entry(
+                ProteinData.of(GeneticEngineering.id(n.split(" ")[0]), Integer.parseInt(n.split(" ")[1])), 600)).toList()));
+        p.setHealth(2);
+        p.getFoodData().setFoodLevel(10); // too hungry to heal by itself
+    }
+
+    private static void elements() {
+        server("burn", 1, p -> {
+            p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            express(p, "salamandrin 2", "ignase 3", "opsin 3");
+        });
+        server("burn", 25, p -> {
+            p.igniteForSeconds(10);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 600));
+            pig = net.minecraft.world.entity.EntityType.PIG.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            pig.snapTo(p.getX() + 1, p.getY(), p.getZ());
+            p.level().addFreshEntity(pig);
+            p.attack(pig);
+        });
+        server("burned", 70, p -> {
+            check("Salamandrin II heals a burning player", p.getHealth() >= 7, p.getHealth());
+            check("Ignase III sets the target on fire", pig.isOnFire() || !pig.isAlive(), pig.getRemainingFireTicks());
+            check("Opsin III clears Blindness and reveals creatures", !p.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS) && pig.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING), p.getActiveEffects());
+            pig.discard();
+            p.clearFire();
+            express(p, "axolotin 1");
+            set(p.level(), p.blockPosition(), Blocks.WATER);
+        });
+        server("bathed", 85, p -> {
+            check("Axolotin heals in water", p.getHealth() >= 4 && p.getHealth() <= 8, p.getHealth());
+            BlockPos at = p.blockPosition();
+            for (BlockPos b : BlockPos.betweenClosed(at.offset(-8, -1, -8), at.offset(8, 1, 8))) if (p.level().getBlockState(b).is(Blocks.WATER)) set(p.level(), b, Blocks.AIR);
+            p.setData(ModRegistry.GENOME, Genome.EMPTY);
+            p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        });
+    }
+
+    // --- GuideME ----------------------------------------------------------------------------------------------------
+
+    /** GuideME writes its errors into the page: a missing item, recipe, link or tag. */
+    static void guidePages() {
+        var guide = Guides.getById(GUIDE);
+        var pages = guide.getPages().stream().map(ParsedGuidePage::getId).toList();
+        var broken = pages.stream().filter(id -> guide.getPage(id).document().getTextContent().matches("(?s).*(mdxJsx\\w+|link|image) \\(\\d+:.*")).toList();
+        check("The guide book has 8 pages without errors", pages.size() == 8 && broken.isEmpty(), pages.size() + " pages, broken: " + broken);
     }
 
     // --- AE2: energy, crafting storage, drive, pattern provider, synthesizer ----------------------------------------

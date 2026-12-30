@@ -17,7 +17,7 @@ MODS, OPTIONS, LOG = PACK / 'mods', PACK / 'options.txt', PACK / 'logs/latest.lo
 BACKUP = PRISM / NAME / 'geneticengineering-packtest-backup'
 WORLD = PACK / 'saves/geneticengineering_packtest'  # same names as in PackTest.java
 FLAG = PACK / 'geneticengineering_packtest.run'
-TIMEOUT = 15 * 60
+TIMEOUT = 20 * 60
 
 
 def game():
