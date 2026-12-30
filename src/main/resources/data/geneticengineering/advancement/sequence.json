@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:aminos",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:sequence"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.sequence"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.sequence.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "sequence": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:sequence"
+          }
+        ]
+      }
+    }
+  }
+}

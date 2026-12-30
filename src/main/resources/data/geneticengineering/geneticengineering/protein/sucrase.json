@@ -1,0 +1,18 @@
+{
+  "tier": 1,
+  "color": 16757697,
+  "source": "geneticengineering:source/sucrase",
+  "sequence": {
+    "organic": 12,
+    "conductive": 6
+  },
+  "instability": 15,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.15,
+      "multiply": true
+    }
+  ]
+}

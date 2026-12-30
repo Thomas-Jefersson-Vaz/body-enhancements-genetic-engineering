@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#c:gems/lapis",
+    "#c:gems/quartz",
+    "#c:gems/amethyst",
+    "minecraft:prismarine_crystals",
+    {
+      "id": "mysticalagriculture:prosperity_shard",
+      "required": false
+    },
+    {
+      "id": "#c:gems/salt",
+      "required": false
+    }
+  ]
+}

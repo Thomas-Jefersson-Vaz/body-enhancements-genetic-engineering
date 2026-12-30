@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ingots/vibranium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XOX",
+    "EAE",
+    "XOX"
+  ],
+  "key": {
+    "X": "geneticengineering:stellar_amino",
+    "O": "geneticengineering:organic_amino",
+    "E": "geneticengineering:ender_amino",
+    "A": "minecraft:netherite_block"
+  },
+  "result": {
+    "id": "geneticengineering:chaperone_5",
+    "count": 1
+  }
+}

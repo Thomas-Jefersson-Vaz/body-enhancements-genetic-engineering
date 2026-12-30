@@ -1,0 +1,27 @@
+{
+  "tier": 4,
+  "color": 15909424,
+  "source": "geneticengineering:source/modin",
+  "sequence": {
+    "stellar": 24,
+    "structural": 48,
+    "volatile": 32
+  },
+  "instability": 60,
+  "seconds": 1200,
+  "effects": [
+    {
+      "effect": "minecraft:fire_resistance"
+    }
+  ],
+  "attributes": [
+    {
+      "attribute": "minecraft:max_health",
+      "amount": 20
+    },
+    {
+      "attribute": "minecraft:armor",
+      "amount": 6
+    }
+  ]
+}

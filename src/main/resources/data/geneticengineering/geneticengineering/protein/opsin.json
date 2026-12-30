@@ -1,0 +1,16 @@
+{
+  "tier": 1,
+  "color": 6090960,
+  "source": "geneticengineering:source/opsin",
+  "sequence": {
+    "crystalline": 8,
+    "conductive": 8
+  },
+  "instability": 10,
+  "seconds": 1800,
+  "effects": [
+    {
+      "effect": "minecraft:night_vision"
+    }
+  ]
+}

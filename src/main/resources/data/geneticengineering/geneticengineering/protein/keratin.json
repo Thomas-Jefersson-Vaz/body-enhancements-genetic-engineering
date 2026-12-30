@@ -1,0 +1,18 @@
+{
+  "tier": 1,
+  "color": 10251222,
+  "source": "geneticengineering:source/keratin",
+  "sequence": {
+    "crystalline": 8,
+    "structural": 8
+  },
+  "instability": 20,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:block_break_speed",
+      "amount": 0.25,
+      "multiply": true
+    }
+  ]
+}

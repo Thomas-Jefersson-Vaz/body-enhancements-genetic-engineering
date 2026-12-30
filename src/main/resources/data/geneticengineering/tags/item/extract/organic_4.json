@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "mysticalagriculture:tertium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:nature_essence",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:royal_jelly_bottle",
+      "required": false
+    },
+    {
+      "id": "oritech:raw_biopolymer",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "values": [
+    "#c:ingots/gold",
+    {
+      "id": "#c:ingots/electrum",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/signalum",
+      "required": false
+    },
+    {
+      "id": "ae2:silicon",
+      "required": false
+    },
+    {
+      "id": "#c:silicon",
+      "required": false
+    },
+    {
+      "id": "enderio:redstone_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "powah:steel_energized",
+      "required": false
+    },
+    {
+      "id": "enderio:conductive_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:energetic_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:deorum_ingot",
+      "required": false
+    }
+  ]
+}

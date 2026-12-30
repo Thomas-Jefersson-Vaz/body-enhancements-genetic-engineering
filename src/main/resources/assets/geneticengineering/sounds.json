@@ -1,0 +1,32 @@
+{
+  "inject": {
+    "subtitle": "subtitles.geneticengineering.inject",
+    "sounds": [
+      "geneticengineering:inject"
+    ]
+  },
+  "machine_hum": {
+    "subtitle": "subtitles.geneticengineering.machine_hum",
+    "sounds": [
+      "geneticengineering:machine_hum"
+    ]
+  },
+  "synthesis_complete": {
+    "subtitle": "subtitles.geneticengineering.synthesis_complete",
+    "sounds": [
+      "geneticengineering:synthesis_complete"
+    ]
+  },
+  "blink": {
+    "subtitle": "subtitles.geneticengineering.blink",
+    "sounds": [
+      "geneticengineering:blink"
+    ]
+  },
+  "rejection": {
+    "subtitle": "subtitles.geneticengineering.rejection",
+    "sounds": [
+      "geneticengineering:rejection"
+    ]
+  }
+}

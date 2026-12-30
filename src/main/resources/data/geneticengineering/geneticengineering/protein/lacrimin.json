@@ -1,0 +1,14 @@
+{
+  "tier": 2,
+  "color": 11131125,
+  "source": "geneticengineering:source/lacrimin",
+  "sequence": {
+    "organic": 24,
+    "volatile": 8
+  },
+  "instability": 30,
+  "seconds": 900,
+  "abilities": [
+    "regeneration"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tier": 1,
+  "color": 4161488,
+  "source": "geneticengineering:source/myoglobin",
+  "sequence": {
+    "organic": 16,
+    "conductive": 4
+  },
+  "instability": 15,
+  "seconds": 1200,
+  "effects": [
+    {
+      "effect": "minecraft:water_breathing"
+    }
+  ],
+  "attributes": [
+    {
+      "attribute": "neoforge:swim_speed",
+      "amount": 0.5,
+      "multiply": true
+    }
+  ]
+}

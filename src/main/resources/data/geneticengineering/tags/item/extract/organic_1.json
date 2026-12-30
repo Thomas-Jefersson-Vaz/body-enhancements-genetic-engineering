@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#c:foods",
+    "#c:crops",
+    "#c:leathers",
+    "minecraft:rotten_flesh",
+    "minecraft:kelp",
+    "minecraft:bone_meal",
+    "minecraft:slime_ball",
+    {
+      "id": "mysticalagriculture:inferium_essence",
+      "required": false
+    }
+  ]
+}

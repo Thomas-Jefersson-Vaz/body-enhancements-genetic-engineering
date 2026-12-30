@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:sequence",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:ampoule"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.ampoule"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.ampoule.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "ampoule": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:ampoule"
+          }
+        ]
+      }
+    }
+  }
+}

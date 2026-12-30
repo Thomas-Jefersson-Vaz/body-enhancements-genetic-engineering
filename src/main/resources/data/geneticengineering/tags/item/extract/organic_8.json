@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mysticalagriculture:imperium_essence",
+      "required": false
+    },
+    {
+      "id": "twilightforest:naga_scale",
+      "required": false
+    }
+  ]
+}

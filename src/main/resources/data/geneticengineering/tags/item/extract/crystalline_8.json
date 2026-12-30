@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "undergarden:regalium_crystal",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem",
+      "required": false
+    }
+  ]
+}

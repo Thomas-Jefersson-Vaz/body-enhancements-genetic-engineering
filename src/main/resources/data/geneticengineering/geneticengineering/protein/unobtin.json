@@ -1,0 +1,32 @@
+{
+  "tier": 6,
+  "color": 11818472,
+  "source": "geneticengineering:source/unobtin",
+  "sequence": {
+    "stellar": 64,
+    "ender": 64,
+    "crystalline": 64,
+    "organic": 64
+  },
+  "instability": 110,
+  "seconds": 1800,
+  "attributes": [
+    {
+      "attribute": "neoforge:creative_flight",
+      "amount": 1,
+      "scales": false
+    },
+    {
+      "attribute": "minecraft:max_health",
+      "amount": 40
+    },
+    {
+      "attribute": "minecraft:armor_toughness",
+      "amount": 12
+    }
+  ],
+  "abilities": [
+    "regeneration",
+    "cleansing"
+  ]
+}

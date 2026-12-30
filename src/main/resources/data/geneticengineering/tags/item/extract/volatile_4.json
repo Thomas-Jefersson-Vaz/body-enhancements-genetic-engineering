@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:ghast_tear",
+    "minecraft:breeze_rod",
+    {
+      "id": "powah:crystal_blazing",
+      "required": false
+    },
+    {
+      "id": "twilightforest:fiery_ingot",
+      "required": false
+    },
+    "minecraft:wither_rose"
+  ]
+}

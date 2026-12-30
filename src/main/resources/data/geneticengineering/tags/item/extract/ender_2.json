@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:ender_pearl",
+    {
+      "id": "enderio:pulsating_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:end_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "theurgy:mercury_shard",
+      "required": false
+    }
+  ]
+}

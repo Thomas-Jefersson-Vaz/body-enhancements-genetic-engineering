@@ -1,0 +1,15 @@
+{
+  "tier": 3,
+  "color": 1928312,
+  "source": "geneticengineering:source/sonarin",
+  "sequence": {
+    "ender": 16,
+    "crystalline": 24
+  },
+  "instability": 25,
+  "seconds": 1200,
+  "abilities": [
+    "sonar",
+    "cleansing"
+  ]
+}

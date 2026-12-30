@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "geneticengineering:item/ampoule",
+    "layer1": "geneticengineering:item/ampoule_liquid"
+  }
+}

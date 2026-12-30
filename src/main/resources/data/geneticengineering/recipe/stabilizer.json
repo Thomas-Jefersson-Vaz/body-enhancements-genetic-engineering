@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "OHO",
+    " O "
+  ],
+  "key": {
+    "O": "geneticengineering:organic_amino",
+    "H": "minecraft:honey_bottle"
+  },
+  "result": {
+    "id": "geneticengineering:stabilizer",
+    "count": 2
+  }
+}

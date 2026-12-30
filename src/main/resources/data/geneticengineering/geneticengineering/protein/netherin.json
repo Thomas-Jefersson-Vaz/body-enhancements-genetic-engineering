@@ -1,0 +1,22 @@
+{
+  "tier": 4,
+  "color": 10120024,
+  "source": "geneticengineering:source/netherin",
+  "sequence": {
+    "stellar": 16,
+    "structural": 64
+  },
+  "instability": 50,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:armor_toughness",
+      "amount": 8
+    },
+    {
+      "attribute": "minecraft:knockback_resistance",
+      "amount": 0.5,
+      "scales": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": 2,
+  "color": 7327562,
+  "source": "geneticengineering:source/photosynthase",
+  "sequence": {
+    "organic": 32,
+    "crystalline": 8
+  },
+  "instability": 20,
+  "seconds": 1800,
+  "abilities": [
+    "photosynthesis"
+  ]
+}

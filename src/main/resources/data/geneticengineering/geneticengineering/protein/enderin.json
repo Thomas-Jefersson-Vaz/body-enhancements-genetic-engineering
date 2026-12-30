@@ -1,0 +1,15 @@
+{
+  "tier": 2,
+  "color": 3055235,
+  "source": "geneticengineering:source/enderin",
+  "sequence": {
+    "conductive": 12,
+    "crystalline": 8,
+    "volatile": 4
+  },
+  "instability": 30,
+  "seconds": 900,
+  "abilities": [
+    "teleport"
+  ]
+}

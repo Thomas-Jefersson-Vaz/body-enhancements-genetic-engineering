@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/brass",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/invar",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/constantan",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/osmium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/uranium",
+      "required": false
+    },
+    {
+      "id": "twilightforest:ironwood_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:dark_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:ingot_thaumium",
+      "required": false
+    }
+  ]
+}

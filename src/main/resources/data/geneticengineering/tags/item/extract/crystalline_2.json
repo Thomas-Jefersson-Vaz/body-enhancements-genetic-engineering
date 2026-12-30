@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "ae2:certus_quartz_crystal",
+      "required": false
+    },
+    {
+      "id": "ae2:charged_certus_quartz_crystal",
+      "required": false
+    },
+    {
+      "id": "ae2:certus_quartz_dust",
+      "required": false
+    },
+    {
+      "id": "enderio_endergy:crystalline_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "#c:gems/ruby",
+      "required": false
+    },
+    {
+      "id": "#c:gems/sapphire",
+      "required": false
+    },
+    {
+      "id": "#c:gems/peridot",
+      "required": false
+    },
+    {
+      "id": "#c:gems/fluorite",
+      "required": false
+    },
+    {
+      "id": "#c:gems/cinnabar",
+      "required": false
+    },
+    {
+      "id": "aether_ii:zanite_gemstone",
+      "required": false
+    },
+    {
+      "id": "apotheosis:gem_dust",
+      "required": false
+    },
+    {
+      "id": "theurgy:mercury_crystal",
+      "required": false
+    }
+  ]
+}

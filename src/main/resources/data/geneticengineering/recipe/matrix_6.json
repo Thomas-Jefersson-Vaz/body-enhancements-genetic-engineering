@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/unobtainium"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XIX",
+    "IMI",
+    "XIX"
+  ],
+  "key": {
+    "X": "geneticengineering:stellar_amino",
+    "M": "geneticengineering:matrix_5",
+    "I": "#c:ingots/unobtainium"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_6",
+    "count": 1
+  }
+}

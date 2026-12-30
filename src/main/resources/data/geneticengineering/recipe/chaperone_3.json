@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EVE",
+    "OAO",
+    "EVE"
+  ],
+  "key": {
+    "V": "geneticengineering:volatile_amino",
+    "E": "geneticengineering:ender_amino",
+    "O": "geneticengineering:organic_amino",
+    "A": "minecraft:dragon_breath"
+  },
+  "result": {
+    "id": "geneticengineering:chaperone_3",
+    "count": 1
+  }
+}

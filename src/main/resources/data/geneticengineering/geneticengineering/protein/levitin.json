@@ -1,0 +1,30 @@
+{
+  "tier": 3,
+  "color": 12950486,
+  "source": "geneticengineering:source/levitin",
+  "sequence": {
+    "ender": 16,
+    "organic": 16
+  },
+  "instability": 30,
+  "seconds": 900,
+  "attributes": [
+    {
+      "attribute": "minecraft:safe_fall_distance",
+      "amount": 8
+    },
+    {
+      "attribute": "minecraft:jump_strength",
+      "amount": 0.3,
+      "multiply": true
+    },
+    {
+      "attribute": "minecraft:step_height",
+      "amount": 0.5,
+      "scales": false
+    }
+  ],
+  "abilities": [
+    "no_fall"
+  ]
+}

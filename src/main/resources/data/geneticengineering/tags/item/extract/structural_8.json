@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:ingots/netherite",
+    {
+      "id": "oritech:duratium_ingot",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:stygian_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "justdirethings:eclipsealloy_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:shulker_shell",
+    "minecraft:dragon_breath",
+    "minecraft:echo_shard",
+    {
+      "id": "#c:ingots/enderium",
+      "required": false
+    },
+    {
+      "id": "enderio:ender_crystal",
+      "required": false
+    },
+    {
+      "id": "enderio_endergy:melodic_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:ingot_void",
+      "required": false
+    }
+  ]
+}

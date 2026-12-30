@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XEX",
+    "OTO",
+    "XEX"
+  ],
+  "key": {
+    "X": "geneticengineering:stellar_amino",
+    "E": "geneticengineering:ender_amino",
+    "O": "geneticengineering:organic_amino",
+    "T": "geneticengineering:blank_template"
+  },
+  "result": {
+    "id": "geneticengineering:graft_vector",
+    "count": 1
+  }
+}

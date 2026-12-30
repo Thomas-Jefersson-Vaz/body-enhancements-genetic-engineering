@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/tungsten",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/iridium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/iesnium",
+      "required": false
+    },
+    {
+      "id": "twilightforest:knightmetal_ingot",
+      "required": false
+    },
+    {
+      "id": "aether_ii:gravitite_plate",
+      "required": false
+    },
+    {
+      "id": "oritech:adamant_ingot",
+      "required": false
+    },
+    {
+      "id": "oritech:biosteel_ingot",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone",
+      "required": false
+    },
+    {
+      "id": "silentgear:crimson_iron_ingot",
+      "required": false
+    }
+  ]
+}

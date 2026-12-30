@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:modium",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:matrix_5"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.vibranium"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.vibranium.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "matrix_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:matrix_5"
+          }
+        ]
+      }
+    }
+  }
+}

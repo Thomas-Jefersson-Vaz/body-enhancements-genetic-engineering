@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "AKA",
+    "IRI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "G": "#c:glass_blocks",
+    "A": "#c:gems/amethyst",
+    "K": "geneticengineering:crystalline_amino",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "geneticengineering:sequencer",
+    "count": 1
+  }
+}

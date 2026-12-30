@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "ae2:fluix_crystal",
+      "required": false
+    },
+    "minecraft:end_rod"
+  ]
+}

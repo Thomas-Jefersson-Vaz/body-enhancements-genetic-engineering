@@ -1,0 +1,18 @@
+{
+  "values": [
+    "#c:gems/diamond",
+    "#c:gems/emerald",
+    {
+      "id": "forbidden_arcanus:arcane_crystal",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_crystal",
+      "required": false
+    },
+    {
+      "id": "occultism:spirit_attuned_gem",
+      "required": false
+    }
+  ]
+}

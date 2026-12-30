@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ingots/allthemodium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XMX"
+  ],
+  "key": {
+    "X": "geneticengineering:stellar_amino",
+    "M": "geneticengineering:matrix_3",
+    "I": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_4",
+    "count": 1
+  }
+}

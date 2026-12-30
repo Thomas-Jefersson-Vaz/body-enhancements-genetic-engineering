@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "CKC",
+    "SRS"
+  ],
+  "key": {
+    "S": "geneticengineering:structural_amino",
+    "R": "#c:dusts/redstone",
+    "C": "geneticengineering:conductive_amino",
+    "K": "#c:gems/amethyst"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_1",
+    "count": 1
+  }
+}

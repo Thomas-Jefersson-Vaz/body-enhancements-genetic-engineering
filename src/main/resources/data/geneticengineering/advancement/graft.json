@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:ender",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:graft_vector"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.graft"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.graft.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "graft_vector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:graft_vector"
+          }
+        ]
+      }
+    }
+  }
+}

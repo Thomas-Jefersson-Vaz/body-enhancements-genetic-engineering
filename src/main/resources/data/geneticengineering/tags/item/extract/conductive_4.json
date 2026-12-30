@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "ae2:fluix_crystal",
+      "required": false
+    },
+    {
+      "id": "ae2:fluix_dust",
+      "required": false
+    },
+    {
+      "id": "enderio:vibrant_crystal",
+      "required": false
+    },
+    {
+      "id": "enderio_endergy:vivid_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "oritech:fluxite",
+      "required": false
+    },
+    {
+      "id": "oritech:energite_ingot",
+      "required": false
+    },
+    {
+      "id": "powah:crystal_niotic",
+      "required": false
+    },
+    {
+      "id": "enderio:vibrant_alloy_ingot",
+      "required": false
+    },
+    {
+      "id": "powah:uraninite",
+      "required": false
+    }
+  ]
+}

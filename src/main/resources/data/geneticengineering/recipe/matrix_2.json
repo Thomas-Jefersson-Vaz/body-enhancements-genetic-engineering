@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VGV",
+    "QMQ",
+    "VGV"
+  ],
+  "key": {
+    "V": "geneticengineering:volatile_amino",
+    "G": "#c:ingots/gold",
+    "Q": "#c:gems/quartz",
+    "M": "geneticengineering:matrix_1"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_2",
+    "count": 1
+  }
+}

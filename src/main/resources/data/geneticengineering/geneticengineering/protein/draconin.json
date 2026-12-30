@@ -1,0 +1,22 @@
+{
+  "tier": 3,
+  "color": 14041000,
+  "source": "geneticengineering:source/draconin",
+  "sequence": {
+    "ender": 24,
+    "volatile": 24
+  },
+  "instability": 40,
+  "seconds": 900,
+  "attributes": [
+    {
+      "attribute": "minecraft:attack_damage",
+      "amount": 6
+    },
+    {
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.2,
+      "multiply": true
+    }
+  ]
+}

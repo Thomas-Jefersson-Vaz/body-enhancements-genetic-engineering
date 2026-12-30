@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:ingots/copper",
+    "#c:dusts/redstone",
+    {
+      "id": "#c:ingots/silver",
+      "required": false
+    },
+    {
+      "id": "evilcraft:dark_gem",
+      "required": false
+    }
+  ]
+}

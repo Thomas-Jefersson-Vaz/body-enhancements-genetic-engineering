@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:nether",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:ender_amino"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.ender"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.ender.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "matrix_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:matrix_3"
+          }
+        ]
+      }
+    }
+  }
+}

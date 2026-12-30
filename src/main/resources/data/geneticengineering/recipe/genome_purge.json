@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " V ",
+    "VSV",
+    " F "
+  ],
+  "key": {
+    "V": "geneticengineering:volatile_amino",
+    "S": "geneticengineering:stabilizer",
+    "F": "minecraft:fermented_spider_eye"
+  },
+  "result": {
+    "id": "geneticengineering:genome_purge",
+    "count": 1
+  }
+}

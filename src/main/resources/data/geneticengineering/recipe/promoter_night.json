@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "KTK",
+    " I "
+  ],
+  "key": {
+    "R": "#c:dusts/redstone",
+    "K": "geneticengineering:crystalline_amino",
+    "T": "geneticengineering:blank_template",
+    "I": "minecraft:phantom_membrane"
+  },
+  "result": {
+    "id": "geneticengineering:promoter_night",
+    "count": 2
+  }
+}

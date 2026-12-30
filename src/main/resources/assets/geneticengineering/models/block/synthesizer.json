@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "geneticengineering:block/synthesizer_front",
+    "side": "geneticengineering:block/machine_side",
+    "top": "geneticengineering:block/synthesizer_top"
+  }
+}

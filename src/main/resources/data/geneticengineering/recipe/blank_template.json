@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PKP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "K": "geneticengineering:crystalline_amino"
+  },
+  "result": {
+    "id": "geneticengineering:blank_template",
+    "count": 4
+  }
+}

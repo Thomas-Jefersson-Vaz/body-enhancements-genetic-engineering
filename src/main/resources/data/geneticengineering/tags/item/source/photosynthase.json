@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:glow_berries",
+    {
+      "id": "mysticalagriculture:nature_essence",
+      "required": false
+    }
+  ]
+}

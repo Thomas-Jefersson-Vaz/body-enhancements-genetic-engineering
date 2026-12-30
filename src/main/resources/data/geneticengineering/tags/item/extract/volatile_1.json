@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:dusts/glowstone",
+    "minecraft:blaze_powder",
+    "minecraft:nether_wart",
+    "minecraft:magma_cream",
+    "minecraft:fire_charge",
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "aether_ii:ambrosium_shard",
+      "required": false
+    }
+  ]
+}

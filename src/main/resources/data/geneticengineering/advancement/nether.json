@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:ampoule",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:volatile_amino"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.nether"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.nether.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "matrix_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:matrix_2"
+          }
+        ]
+      }
+    }
+  }
+}

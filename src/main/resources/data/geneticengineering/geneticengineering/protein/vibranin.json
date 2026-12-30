@@ -1,0 +1,36 @@
+{
+  "tier": 5,
+  "color": 3590064,
+  "source": "geneticengineering:source/vibranin",
+  "sequence": {
+    "stellar": 64,
+    "conductive": 64,
+    "ender": 48
+  },
+  "instability": 75,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.4,
+      "multiply": true
+    },
+    {
+      "attribute": "minecraft:attack_damage",
+      "amount": 14
+    },
+    {
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.4,
+      "multiply": true
+    },
+    {
+      "attribute": "minecraft:block_break_speed",
+      "amount": 1.0,
+      "multiply": true
+    }
+  ],
+  "abilities": [
+    "no_fall"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "allthetweaks:dragon_soul",
+      "required": false
+    },
+    "minecraft:dragon_head"
+  ]
+}

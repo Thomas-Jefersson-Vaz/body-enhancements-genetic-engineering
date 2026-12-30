@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:blaze_rod",
+    {
+      "id": "enderio:soularium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:nether_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:fire_essence",
+      "required": false
+    },
+    {
+      "id": "justdirethings:blazegold_ingot",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "tier": 1,
+  "color": 10136248,
+  "source": "geneticengineering:source/ferritin",
+  "sequence": {
+    "structural": 16,
+    "organic": 4
+  },
+  "instability": 20,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:armor",
+      "amount": 4
+    }
+  ]
+}

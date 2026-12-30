@@ -1,0 +1,57 @@
+{
+  "parent": "geneticengineering:root",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:organic_amino"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.aminos"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.aminos.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "organic_amino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:organic_amino"
+          }
+        ]
+      }
+    },
+    "structural_amino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:structural_amino"
+          }
+        ]
+      }
+    },
+    "conductive_amino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:conductive_amino"
+          }
+        ]
+      }
+    },
+    "crystalline_amino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:crystalline_amino"
+          }
+        ]
+      }
+    }
+  }
+}

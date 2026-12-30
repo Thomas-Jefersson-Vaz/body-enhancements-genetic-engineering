@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VCV",
+    "OAO",
+    "VCV"
+  ],
+  "key": {
+    "V": "geneticengineering:volatile_amino",
+    "C": "geneticengineering:conductive_amino",
+    "O": "geneticengineering:organic_amino",
+    "A": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "geneticengineering:chaperone_2",
+    "count": 1
+  }
+}

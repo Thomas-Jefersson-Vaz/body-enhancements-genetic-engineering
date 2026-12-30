@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EDE",
+    "NMN",
+    "EDE"
+  ],
+  "key": {
+    "E": "geneticengineering:ender_amino",
+    "D": "#c:gems/diamond",
+    "N": "minecraft:netherite_scrap",
+    "M": "geneticengineering:matrix_2"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_3",
+    "count": 1
+  }
+}

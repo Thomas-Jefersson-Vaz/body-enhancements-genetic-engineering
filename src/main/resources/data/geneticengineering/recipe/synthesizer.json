@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "OCS",
+    "IRI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "B": "minecraft:glass_bottle",
+    "O": "geneticengineering:organic_amino",
+    "C": "minecraft:cauldron",
+    "S": "geneticengineering:structural_amino",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "geneticengineering:synthesizer",
+    "count": 1
+  }
+}

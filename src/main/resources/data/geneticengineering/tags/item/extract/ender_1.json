@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:chorus_fruit",
+    "minecraft:popped_chorus_fruit",
+    {
+      "id": "#c:dusts/ender_pearl",
+      "required": false
+    }
+  ]
+}

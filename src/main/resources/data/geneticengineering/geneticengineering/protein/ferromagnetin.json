@@ -1,0 +1,14 @@
+{
+  "tier": 2,
+  "color": 13649992,
+  "source": "geneticengineering:source/ferromagnetin",
+  "sequence": {
+    "structural": 16,
+    "conductive": 16
+  },
+  "instability": 15,
+  "seconds": 1800,
+  "abilities": [
+    "magnet"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:ender",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:matrix_4"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.modium"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.modium.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "matrix_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:matrix_4"
+          }
+        ]
+      }
+    }
+  }
+}

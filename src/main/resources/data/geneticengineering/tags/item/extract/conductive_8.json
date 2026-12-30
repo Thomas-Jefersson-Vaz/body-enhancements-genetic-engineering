@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "powah:crystal_spirited",
+      "required": false
+    },
+    {
+      "id": "oritech:prometheum_ingot",
+      "required": false
+    }
+  ]
+}

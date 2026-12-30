@@ -1,0 +1,21 @@
+{
+  "tier": 3,
+  "color": 8018640,
+  "source": "geneticengineering:source/fluixin",
+  "sequence": {
+    "ender": 16,
+    "conductive": 32
+  },
+  "instability": 30,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:block_interaction_range",
+      "amount": 3
+    },
+    {
+      "attribute": "minecraft:entity_interaction_range",
+      "amount": 1
+    }
+  ]
+}

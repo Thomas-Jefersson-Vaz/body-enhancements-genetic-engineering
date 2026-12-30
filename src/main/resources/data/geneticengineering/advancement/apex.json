@@ -1,0 +1,27 @@
+{
+  "parent": "geneticengineering:vibranium",
+  "display": {
+    "icon": {
+      "id": "geneticengineering:matrix_6"
+    },
+    "title": {
+      "translate": "advancements.geneticengineering.apex"
+    },
+    "description": {
+      "translate": "advancements.geneticengineering.apex.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "matrix_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:matrix_6"
+          }
+        ]
+      }
+    }
+  }
+}

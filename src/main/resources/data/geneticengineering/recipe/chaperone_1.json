@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "OAO",
+    "KCK"
+  ],
+  "key": {
+    "S": "geneticengineering:structural_amino",
+    "C": "geneticengineering:conductive_amino",
+    "O": "geneticengineering:organic_amino",
+    "K": "geneticengineering:crystalline_amino",
+    "A": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "geneticengineering:chaperone_1",
+    "count": 1
+  }
+}

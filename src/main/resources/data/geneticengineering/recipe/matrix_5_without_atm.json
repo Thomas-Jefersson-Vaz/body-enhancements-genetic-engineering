@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:tag_empty",
+      "tag": "c:ingots/vibranium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XIX",
+    "XMX"
+  ],
+  "key": {
+    "X": "geneticengineering:stellar_amino",
+    "M": "geneticengineering:matrix_4",
+    "I": "minecraft:netherite_block"
+  },
+  "result": {
+    "id": "geneticengineering:matrix_5",
+    "count": 1
+  }
+}
