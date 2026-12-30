@@ -13,7 +13,7 @@ Everything the forms ask for. The page has to be in English, so this folder has 
 | Source | https://github.com/Thomas-Jefersson-Vaz/body-enhancements-genetic-engineering |
 | Issues | https://github.com/Thomas-Jefersson-Vaz/body-enhancements-genetic-engineering/issues |
 | File | `dist/geneticengineering-neoforge-26.1.2-0.1.1.jar` |
-| Release type | Beta |
+| Release type | Release. CurseForge hides Beta files from most players, who would get the older file instead |
 | Game version, loader, Java | 26.1.2, NeoForge, Java 25 |
 | Environment | Client and server |
 | Relations | JEI and GuideME: optional dependencies |
@@ -23,7 +23,9 @@ Everything the forms ask for. The page has to be in English, so this folder has 
 
 ## Modrinth
 
-Project: https://modrinth.com/project/body-enhancements-genetic-engineering. Same name, summary, logo, license, links, file and changelog. What differs:
+Project: https://modrinth.com/project/body-enhancements-genetic-engineering. It is a **private draft, not submitted for review**. Rule 6.2 of the [content rules](https://modrinth.com/legal/rules) forbids public projects whose contents are "primarily or entirely a product of AI output", and AI-made icons. Ask Modrinth support before submitting, and never understate the AI use to pass the review.
+
+Same name, summary, logo, license, links, file and changelog, but as Beta. What else differs:
 
 - **Images:** use the addresses of the Modrinth gallery in the description, not the CurseForge ones.
 - **Dependencies:** JEI and GuideME, both optional.
