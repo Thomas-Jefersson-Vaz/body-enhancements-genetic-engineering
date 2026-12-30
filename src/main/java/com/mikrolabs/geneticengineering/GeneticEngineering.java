@@ -1,6 +1,7 @@
 package com.mikrolabs.geneticengineering;
 
 import com.mikrolabs.geneticengineering.data.Protein;
+import com.mikrolabs.geneticengineering.gametest.GameTests;
 import com.mikrolabs.geneticengineering.machine.MachineBlockEntity;
 import com.mojang.logging.LogUtils;
 
@@ -9,6 +10,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -24,6 +26,7 @@ public final class GeneticEngineering {
 
     public GeneticEngineering(IEventBus modBus, ModContainer container) {
         ModRegistry.register(modBus);
+        if (!FMLEnvironment.isProduction()) GameTests.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
 
         modBus.addListener(DataPackRegistryEvent.NewRegistry.class, e -> e.dataPackRegistry(Protein.KEY, Protein.CODEC, Protein.CODEC));
