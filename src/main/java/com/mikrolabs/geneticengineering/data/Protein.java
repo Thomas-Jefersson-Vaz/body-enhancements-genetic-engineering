@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -34,19 +35,22 @@ public record Protein(int tier, int color, TagKey<Item> source, Map<Amino, Integ
                 Codec.intRange(0, 9).optionalFieldOf("amplifier", 0).forGetter(Effect::amplifier)).apply(i, Effect::new));
     }
 
-    /** {@code scales = false} keeps the amount fixed no matter the potency (flight, for example). */
-    public record Modifier(Holder<Attribute> attribute, double amount, boolean multiply, boolean scales) {
+    /** {@code scales = false} keeps the amount fixed no matter the potency (flight, for example). {@code growth} is the gain per level, half of the amount unless stated. */
+    public record Modifier(Holder<Attribute> attribute, double amount, boolean multiply, boolean scales, double growth) {
+        public Modifier(Holder<Attribute> attribute, double amount, boolean multiply) { this(attribute, amount, multiply, true, 0.5); }
+
         public static final Codec<Modifier> CODEC = RecordCodecBuilder.create(i -> i.group(
                 BuiltInRegistries.ATTRIBUTE.holderByNameCodec().fieldOf("attribute").forGetter(Modifier::attribute),
                 Codec.DOUBLE.fieldOf("amount").forGetter(Modifier::amount),
                 Codec.BOOL.optionalFieldOf("multiply", false).forGetter(Modifier::multiply),
-                Codec.BOOL.optionalFieldOf("scales", true).forGetter(Modifier::scales)).apply(i, Modifier::new));
+                Codec.BOOL.optionalFieldOf("scales", true).forGetter(Modifier::scales),
+                Codec.DOUBLE.optionalFieldOf("growth", 0.5).forGetter(Modifier::growth)).apply(i, Modifier::new));
 
         public AttributeModifier.Operation operation() {
             return multiply ? AttributeModifier.Operation.ADD_MULTIPLIED_BASE : AttributeModifier.Operation.ADD_VALUE;
         }
 
-        public double at(int potency) { return scales ? amount * (1.0 + 0.5 * (potency - 1)) : amount; }
+        public double at(int potency) { return scales ? amount * (1 + growth * (potency - 1)) : amount; }
     }
 
     public static final Codec<Protein> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -62,5 +66,11 @@ public record Protein(int tier, int color, TagKey<Item> source, Map<Amino, Integ
 
     public static Component name(Identifier id) { return Component.translatable(id.toLanguageKey("protein")); }
 
-    public static Component description(Identifier id) { return Component.translatable(id.toLanguageKey("protein") + ".desc"); }
+    /** Levels II and III have their own text; a protein from a datapack may only have the one of level I. */
+    public static Component description(Identifier id, int potency) {
+        String key = id.toLanguageKey("protein") + ".desc";
+        return Component.translatable(potency > 1 && hasLevelText(id, potency) ? key + "." + potency : key);
+    }
+
+    public static boolean hasLevelText(Identifier id, int potency) { return Language.getInstance().has(id.toLanguageKey("protein") + ".desc." + potency); }
 }

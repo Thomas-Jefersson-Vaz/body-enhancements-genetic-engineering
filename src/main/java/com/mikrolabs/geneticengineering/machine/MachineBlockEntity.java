@@ -271,11 +271,10 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
         for (int i = 0; i < INPUTS; i++) {
             ItemStack stack = stack(i);
             Extraction ex = Extraction.of(stack);
-            if (ex == null || !tierAllowed(matrix, ex.amino().tier())) continue;
+            if (ex == null || !tierAllowed(matrix, ex.tier())) continue;
             int n = Math.min(Math.min(stack.getCount(), Balance.batch(matrix)), Math.max(1, 64 / ex.amount()));
             int slot = i;
-            Job job = new Job(ex.amino().tier(), Balance.extractionEnergy(ex.amino().tier()) * n,
-                    new ItemStack(ModRegistry.AMINOS.get(ex.amino()).get(), ex.amount() * n), () -> take(slot, n));
+            Job job = new Job(ex.tier(), Balance.extractionEnergy(ex.tier()) * n, AminoItem.create(ex.amino(), ex.level(), ex.amount() * n), () -> take(slot, n));
             if (outputFits(job.result())) return job;
             full = true;
         }
@@ -309,9 +308,7 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
             stop(Status.NO_SEQUENCE, 0);
             return null;
         }
-        Map<Amino, Integer> available = new EnumMap<>(Amino.class);
-        for (int i = 0; i < INPUTS; i++)
-            if (stack(i).getItem() instanceof AminoItem a) available.merge(a.amino(), stack(i).getCount(), Integer::sum);
+        Map<Amino, Integer> available = aminos(1);
         int matrix = matrixTier();
 
         Identifier id = special.get(ModRegistry.SEQUENCE.get());
@@ -322,14 +319,21 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
                 return null;
             }
             if (!tierAllowed(matrix, p.tier())) return null;
+            // The weakest amino acid decides, and a weak matrix waits instead of wasting good ones.
+            for (int l = Balance.MAX_POTENCY; l >= 1; l--) {
+                Map<Amino, Integer> good = aminos(l);
+                if (!p.sequence().entrySet().stream().allMatch(e -> good.getOrDefault(e.getKey(), 0) >= e.getValue())) continue;
+                int level = l, tier = Balance.workTier(p.tier(), l);
+                return tierAllowed(matrix, tier) ? new Job(tier, Balance.energy(tier), AmpouleItem.create(ProteinData.of(id, l), 0xFF000000 | p.color()),
+                        () -> takeAminos(p.sequence(), level)) : null;
+            }
             for (var e : p.sequence().entrySet()) {
                 int missing = e.getValue() - available.getOrDefault(e.getKey(), 0);
                 if (missing <= 0) continue;
                 stop(Status.NO_AMINO, Status.missing(e.getKey(), missing));
-                return null;
+                break;
             }
-            return new Job(p.tier(), Balance.energy(p.tier()),
-                    AmpouleItem.create(ProteinData.of(id, Balance.potency(matrix, p.tier())), 0xFF000000 | p.color()), () -> takeAminos(p.sequence()));
+            return null;
         }
         // Blank template: invent a protein from whatever is loaded.
         if (!DeNovo.isViable(available)) {
@@ -337,20 +341,31 @@ public class MachineBlockEntity extends BlockEntity implements MenuProvider {
             return null;
         }
         Map<Amino, Integer> mix = DeNovo.clamp(available);
-        int tier = DeNovo.tier(mix);
+        int level = Balance.MAX_POTENCY;
+        for (int i = 0; i < INPUTS; i++) if (!stack(i).isEmpty()) level = Math.min(level, AminoItem.level(stack(i)));
+        int tier = Balance.workTier(DeNovo.tier(mix), level);
         if (!tierAllowed(matrix, tier)) return null;
-        return new Job(tier, Balance.energy(tier), AmpouleItem.create(ProteinData.deNovo(mix), DeNovo.color(mix)), () -> {
-            takeAminos(mix);
+        return new Job(tier, Balance.energy(tier), AmpouleItem.create(ProteinData.deNovo(mix, level), DeNovo.color(mix)), () -> {
+            takeAminos(mix, 1);
             take(SPECIAL, 1);
         });
     }
 
-    private void takeAminos(Map<Amino, Integer> cost) {
+    /** How many there are of each family, counting this level and better. */
+    private Map<Amino, Integer> aminos(int level) {
+        Map<Amino, Integer> out = new EnumMap<>(Amino.class);
+        for (int i = 0; i < INPUTS; i++)
+            if (stack(i).getItem() instanceof AminoItem a && AminoItem.level(stack(i)) >= level) out.merge(a.amino(), stack(i).getCount(), Integer::sum);
+        return out;
+    }
+
+    /** Uses the lowest level that is good enough first. */
+    private void takeAminos(Map<Amino, Integer> cost, int level) {
         cost.forEach((amino, n) -> {
             int left = n;
-            for (int i = 0; i < INPUTS && left > 0; i++) {
+            for (int l = level; l <= Balance.MAX_POTENCY; l++) for (int i = 0; i < INPUTS && left > 0; i++) {
                 ItemStack s = stack(i);
-                if (s.getItem() instanceof AminoItem a && a.amino() == amino) {
+                if (s.getItem() instanceof AminoItem a && a.amino() == amino && AminoItem.level(s) == l) {
                     int t = Math.min(left, s.getCount());
                     take(i, t);
                     left -= t;

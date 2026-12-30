@@ -6,15 +6,18 @@
     },
     "#geneticengineering:extract/structural_2": {
       "amino": "structural",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/structural_4": {
       "amino": "structural",
-      "amount": 4
+      "amount": 4,
+      "level": 2
     },
     "#geneticengineering:extract/structural_8": {
       "amino": "structural",
-      "amount": 8
+      "amount": 8,
+      "level": 3
     },
     "#geneticengineering:extract/conductive_1": {
       "amino": "conductive",
@@ -22,19 +25,23 @@
     },
     "#geneticengineering:extract/conductive_2": {
       "amino": "conductive",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/conductive_4": {
       "amino": "conductive",
-      "amount": 4
+      "amount": 4,
+      "level": 2
     },
     "#geneticengineering:extract/conductive_8": {
       "amino": "conductive",
-      "amount": 8
+      "amount": 8,
+      "level": 3
     },
     "#geneticengineering:extract/conductive_16": {
       "amino": "conductive",
-      "amount": 16
+      "amount": 16,
+      "level": 3
     },
     "#geneticengineering:extract/organic_1": {
       "amino": "organic",
@@ -42,23 +49,28 @@
     },
     "#geneticengineering:extract/organic_2": {
       "amino": "organic",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/organic_4": {
       "amino": "organic",
-      "amount": 4
+      "amount": 4,
+      "level": 2
     },
     "#geneticengineering:extract/organic_8": {
       "amino": "organic",
-      "amount": 8
+      "amount": 8,
+      "level": 3
     },
     "#geneticengineering:extract/organic_16": {
       "amino": "organic",
-      "amount": 16
+      "amount": 16,
+      "level": 3
     },
     "#geneticengineering:extract/organic_32": {
       "amino": "organic",
-      "amount": 32
+      "amount": 32,
+      "level": 3
     },
     "#geneticengineering:extract/crystalline_1": {
       "amino": "crystalline",
@@ -66,15 +78,18 @@
     },
     "#geneticengineering:extract/crystalline_2": {
       "amino": "crystalline",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/crystalline_4": {
       "amino": "crystalline",
-      "amount": 4
+      "amount": 4,
+      "level": 2
     },
     "#geneticengineering:extract/crystalline_8": {
       "amino": "crystalline",
-      "amount": 8
+      "amount": 8,
+      "level": 3
     },
     "#geneticengineering:extract/volatile_1": {
       "amino": "volatile",
@@ -82,15 +97,18 @@
     },
     "#geneticengineering:extract/volatile_2": {
       "amino": "volatile",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/volatile_4": {
       "amino": "volatile",
-      "amount": 4
+      "amount": 4,
+      "level": 2
     },
     "#geneticengineering:extract/volatile_16": {
       "amino": "volatile",
-      "amount": 16
+      "amount": 16,
+      "level": 3
     },
     "#geneticengineering:extract/ender_1": {
       "amino": "ender",
@@ -98,15 +116,23 @@
     },
     "#geneticengineering:extract/ender_2": {
       "amino": "ender",
-      "amount": 2
+      "amount": 2,
+      "level": 2
     },
     "#geneticengineering:extract/ender_4": {
       "amino": "ender",
-      "amount": 4
+      "amount": 4,
+      "level": 2
+    },
+    "#geneticengineering:extract/ender_8": {
+      "amino": "ender",
+      "amount": 8,
+      "level": 3
     },
     "#geneticengineering:extract/ender_16": {
       "amino": "ender",
-      "amount": 16
+      "amount": 16,
+      "level": 3
     },
     "#geneticengineering:extract/stellar_1": {
       "amino": "stellar",
@@ -114,11 +140,18 @@
     },
     "#geneticengineering:extract/stellar_2": {
       "amino": "stellar",
-      "amount": 2
+      "amount": 2,
+      "level": 2
+    },
+    "#geneticengineering:extract/stellar_3": {
+      "amino": "stellar",
+      "amount": 3,
+      "level": 2
     },
     "#geneticengineering:extract/stellar_4": {
       "amino": "stellar",
-      "amount": 4
+      "amount": 4,
+      "level": 3
     },
     "#geneticengineering:extract/stellar_8": {
       "amino": "stellar",
@@ -130,15 +163,23 @@
     },
     "#geneticengineering:extract/stellar_24": {
       "amino": "stellar",
-      "amount": 24
+      "amount": 24,
+      "level": 2
+    },
+    "#geneticengineering:extract/stellar_32": {
+      "amino": "stellar",
+      "amount": 32,
+      "level": 2
     },
     "#geneticengineering:extract/stellar_48": {
       "amino": "stellar",
-      "amount": 48
+      "amount": 48,
+      "level": 3
     },
     "#geneticengineering:extract/stellar_64": {
       "amino": "stellar",
-      "amount": 64
+      "amount": 64,
+      "level": 3
     },
     "minecraft:chorus_fruit": {
       "replace": true,
@@ -152,6 +193,46 @@
       "value": {
         "amino": "volatile",
         "amount": 1
+      }
+    },
+    "minecraft:enchanted_golden_apple": {
+      "replace": true,
+      "value": {
+        "amino": "organic",
+        "amount": 16,
+        "level": 3
+      }
+    },
+    "minecraft:beacon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "allthemodium"
+          }
+        }
+      ],
+      "value": {
+        "amino": "stellar",
+        "amount": 12,
+        "level": 2
+      }
+    },
+    "minecraft:heavy_core": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:mod_loaded",
+            "modid": "allthemodium"
+          }
+        }
+      ],
+      "value": {
+        "amino": "stellar",
+        "amount": 16,
+        "level": 3
       }
     }
   }

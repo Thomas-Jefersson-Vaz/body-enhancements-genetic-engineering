@@ -13,9 +13,39 @@
     "XOX"
   ],
   "key": {
-    "X": "geneticengineering:stellar_amino",
-    "O": "geneticengineering:organic_amino",
-    "E": "geneticengineering:ender_amino",
+    "X": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:stellar_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:stellar_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
+    "O": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:organic_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:ender_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
     "A": "minecraft:netherite_block"
   },
   "result": {

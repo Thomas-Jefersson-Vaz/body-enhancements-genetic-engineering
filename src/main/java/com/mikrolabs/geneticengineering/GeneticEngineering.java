@@ -36,6 +36,7 @@ public final class GeneticEngineering {
         modBus.addListener(RegisterCapabilitiesEvent.class, GeneticEngineering::capabilities);
 
         NeoForge.EVENT_BUS.register(GenomeEvents.class);
+        NeoForge.EVENT_BUS.register(ProteinEvents.class);
     }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {

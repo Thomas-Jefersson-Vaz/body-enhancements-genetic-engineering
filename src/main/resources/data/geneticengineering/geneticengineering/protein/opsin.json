@@ -12,5 +12,8 @@
     {
       "effect": "minecraft:night_vision"
     }
+  ],
+  "abilities": [
+    "clear_sight"
   ]
 }

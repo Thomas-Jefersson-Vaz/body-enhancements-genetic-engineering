@@ -15,6 +15,10 @@
     {
       "id": "oritech:raw_biopolymer",
       "required": false
+    },
+    {
+      "id": "twilightforest:naga_scale",
+      "required": false
     }
   ]
 }

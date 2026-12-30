@@ -1,5 +1,6 @@
 {
   "values": [
+    "minecraft:enchanted_golden_apple",
     {
       "id": "mysticalagriculture:supremium_essence",
       "required": false

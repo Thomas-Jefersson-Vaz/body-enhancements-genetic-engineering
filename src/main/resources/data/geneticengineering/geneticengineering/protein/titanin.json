@@ -1,0 +1,32 @@
+{
+  "tier": 6,
+  "color": 14251819,
+  "source": "geneticengineering:source/titanin",
+  "sequence": {
+    "stellar": 64,
+    "structural": 64,
+    "organic": 64
+  },
+  "instability": 90,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:scale",
+      "amount": 0.25,
+      "multiply": true,
+      "growth": 1
+    },
+    {
+      "attribute": "minecraft:max_health",
+      "amount": 20
+    },
+    {
+      "attribute": "minecraft:block_interaction_range",
+      "amount": 1.5
+    },
+    {
+      "attribute": "minecraft:entity_interaction_range",
+      "amount": 1
+    }
+  ]
+}

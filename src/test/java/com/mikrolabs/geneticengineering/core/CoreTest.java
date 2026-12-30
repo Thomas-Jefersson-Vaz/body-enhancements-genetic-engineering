@@ -20,18 +20,29 @@ class CoreTest {
             assertTrue(Balance.energyCapacity(t - 1) >= Balance.energy(t), "buffer must hold one tier " + t + " operation");
     }
 
-    @Test void potencyIsCappedAndDeterministic() {
-        assertEquals(1, Balance.potency(0, 1));
-        assertEquals(2, Balance.potency(2, 1));
-        assertEquals(3, Balance.potency(6, 1));
-        assertEquals(1, Balance.potency(6, 6));
+    @Test void higherLevelsNeedBetterMatrices() {
+        assertTrue(Balance.canProcess(0, Balance.workTier(1, 1)));
+        assertFalse(Balance.canProcess(1, Balance.workTier(1, 3)));
+        assertTrue(Balance.canProcess(2, Balance.workTier(1, 3)));
+        assertFalse(Balance.canProcess(5, Balance.workTier(6, 2)));
+        assertTrue(Balance.canProcess(6, Balance.workTier(6, 3)), "the best matrix makes everything");
+    }
+
+    @Test void weakDosesNeverReachThree() {
+        int level = 1;
+        for (int i = 0; i < 9; i++) level = Balance.stack(level, 1, 6);
+        assertEquals(2, level);
+        assertEquals(3, Balance.stack(2, 2, 4));
+        assertEquals(2, Balance.stack(2, 2, 3));
+        assertEquals(3, Balance.stack(3, 1, 0), "a weak dose must not lower a strong one");
     }
 
     @Test void promotersAndGraftsChangeLoad() {
         assertEquals(20, Balance.load(20, 1, Promoter.CONSTITUTIVE, false));
         assertEquals(12, Balance.load(20, 1, Promoter.FALLING, false));
         assertEquals(25, Balance.load(20, 1, Promoter.CONSTITUTIVE, true));
-        assertEquals(30, Balance.load(20, 3, Promoter.CONSTITUTIVE, false));
+        assertEquals(30, Balance.load(20, 2, Promoter.CONSTITUTIVE, false));
+        assertEquals(40, Balance.load(20, 3, Promoter.CONSTITUTIVE, false));
     }
 
     @Test void rejectionStages() {

@@ -1,0 +1,20 @@
+{
+  "tier": 3,
+  "color": 16734751,
+  "source": "geneticengineering:source/salamandrin",
+  "sequence": {
+    "volatile": 32,
+    "organic": 16
+  },
+  "instability": 40,
+  "seconds": 900,
+  "effects": [
+    {
+      "effect": "minecraft:fire_resistance"
+    }
+  ],
+  "abilities": [
+    "fire_healing",
+    "hydrophobic"
+  ]
+}

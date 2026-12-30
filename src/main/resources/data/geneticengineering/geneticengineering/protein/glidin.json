@@ -1,0 +1,15 @@
+{
+  "tier": 5,
+  "color": 13222896,
+  "source": "geneticengineering:source/glidin",
+  "sequence": {
+    "stellar": 48,
+    "ender": 64,
+    "structural": 32
+  },
+  "instability": 65,
+  "seconds": 1200,
+  "abilities": [
+    "glide"
+  ]
+}

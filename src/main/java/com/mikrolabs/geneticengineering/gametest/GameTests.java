@@ -10,6 +10,7 @@ import com.mikrolabs.geneticengineering.data.Extraction;
 import com.mikrolabs.geneticengineering.data.Genome;
 import com.mikrolabs.geneticengineering.data.Protein;
 import com.mikrolabs.geneticengineering.data.ProteinData;
+import com.mikrolabs.geneticengineering.item.AminoItem;
 import com.mikrolabs.geneticengineering.item.SequenceItem;
 import com.mikrolabs.geneticengineering.machine.MachineBlock;
 import com.mikrolabs.geneticengineering.machine.MachineBlockEntity;
@@ -53,12 +54,14 @@ public final class GameTests {
         add("data_loads", GameTests::dataLoads);
         add("extractor_without_power", GameTests::extractor);
         add("synthesizer_with_power", GameTests::synthesizer);
+        add("levels_follow_materials", GameTests::levels);
         add("sequencer", GameTests::sequencer);
         add("automation_rules", GameTests::automation);
         add("auto_eject", GameTests::eject);
         add("side_modes", GameTests::sides);
         add("stop_reasons", GameTests::stopReasons);
         add("genome_round_trip", GameTests::genome);
+        add("ampoules_stack", GameTests::stacking);
         FUNCTIONS.register(bus);
         bus.addListener(RegisterGameTestsEvent.class, event -> {
             var env = event.registerEnvironment(GeneticEngineering.id("default"));
@@ -79,17 +82,20 @@ public final class GameTests {
         be.items().set(slot, ItemResource.of(stack), stack.getCount());
     }
 
-    private static ItemStack amino(Amino a, int n) { return new ItemStack(ModRegistry.AMINOS.get(a).get(), n); }
+    private static ItemStack amino(Amino a, int n) { return AminoItem.create(a, 1, n); }
 
     private static void dataLoads(GameTestHelper h) {
         var proteins = h.getLevel().registryAccess().lookupOrThrow(Protein.KEY);
         long count = proteins.listElements().count();
-        h.assertTrue(count == 19, "19 proteins expected, got " + count);
+        h.assertTrue(count == 32, "32 proteins expected, got " + count);
         Extraction iron = Extraction.of(new ItemStack(Items.IRON_INGOT));
         h.assertTrue(iron != null && iron.amino() == Amino.STRUCTURAL, "iron must give structural amino acid");
+        Extraction netherite = Extraction.of(new ItemStack(Items.NETHERITE_INGOT)), beacon = Extraction.of(new ItemStack(Items.BEACON)), apple = Extraction.of(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE));
+        h.assertTrue(iron.level() == 1 && netherite.level() == 3 && netherite.tier() == 3, "netherite must give level III, with Matrix II");
+        h.assertTrue(beacon != null && beacon.level() == 2 && apple.level() == 3, "without AllTheModium a beacon gives stellar II");
         Extraction wart = Extraction.of(new ItemStack(Items.NETHER_WART));
         h.assertTrue(wart != null && wart.amino() == Amino.VOLATILE, "nether wart must be volatile, not organic");
-        // 32 files, 6 of them replaced by the conditional pair that does not apply
+        // 33 files: 6 are replaced by the conditional pair that does not apply, and the guide book needs GuideME
         long recipes = h.getLevel().getServer().getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().equals(GeneticEngineering.MOD_ID)).count();
         h.assertTrue(recipes == 26, "26 active recipes expected, got " + recipes);
@@ -124,6 +130,23 @@ public final class GameTests {
             h.assertTrue(be.stack(0).getCount() == 8, "12 organic must be consumed");
             h.assertTrue(!be.stack(MachineBlockEntity.SPECIAL).isEmpty(), "the sequence must be kept");
         });
+    }
+
+    /** The weakest amino acid decides the level, the cheapest good ones go first, and a weak matrix never wastes strong ones. */
+    private static void levels(GameTestHelper h) {
+        MachineBlockEntity be = place(h, ModRegistry.SYNTHESIZER);
+        int out = MachineBlockEntity.FIRST_OUTPUT;
+        put(be, 0, AminoItem.create(Amino.ORGANIC, 3, 24));
+        put(be, 1, AminoItem.create(Amino.CONDUCTIVE, 2, 6));
+        put(be, 2, AminoItem.create(Amino.CONDUCTIVE, 3, 6));
+        put(be, MachineBlockEntity.SPECIAL, SequenceItem.create(GeneticEngineering.id("sucrase")));
+        var steps = expect(h, h.startSequence(), be, () -> {}, Status.NO_MATRIX, 2);
+        steps = expect(h, steps, be, () -> put(be, MachineBlockEntity.MATRIX, new ItemStack(ModRegistry.MATRICES.get(1).get())), Status.NO_POWER, 0);
+        steps.thenExecute(() -> { power(h); put(be, 2, ItemStack.EMPTY); }).thenWaitUntil(() -> {
+            ProteinData data = be.stack(out).get(ModRegistry.PROTEIN.get());
+            h.assertTrue(data != null && data.potency() == 2, "level II expected, got " + data);
+            h.assertTrue(be.stack(0).getCount() == 12 && be.stack(1).isEmpty(), "12 organic and 6 conductive must be consumed");
+        }).thenSucceed();
     }
 
     /** Every stop reason, in the order in which a player meets them. */
@@ -237,12 +260,40 @@ public final class GameTests {
         try (var tx = Transaction.openRoot()) { return items(h, side).extract(ItemResource.of(stack), 1, tx); }
     }
 
+    private static void stacking(GameTestHelper h) {
+        ProteinData dose = ProteinData.of(GeneticEngineering.id("levitin"), 1);
+        int[] highest = {1, 1, 2, 2, 2, 2, 2}; // by Chaperones used: level I alone stops at II
+        for (int c = 0; c < highest.length; c++) {
+            Genome g = new Genome(c, java.util.List.of());
+            for (int i = 0; i < 4; i++) g = g.inject(dose, 60 + i, true);
+            h.assertTrue(g.entries().size() == 1 && g.entries().getFirst().equals(new Genome.Entry(dose.withPotency(highest[c]), 63)), c + " Chaperones: " + g);
+        }
+        ProteinData two = dose.withPotency(2);
+        for (int c = 0; c < highest.length; c++)
+            h.assertTrue(level(new Genome(c, java.util.List.of()).inject(two, 60, true).inject(two, 60, true)) == (c >= 4 ? 3 : 2), c + " Chaperones, two doses of level II");
+        Genome none = new Genome(0, java.util.List.of()), all = new Genome(6, java.util.List.of());
+        h.assertTrue(level(none.inject(dose.withPotency(3), 60, true).inject(dose, 60, true)) == 3, "a weak dose must not lower a strong one");
+        h.assertTrue(level(all.inject(dose, 60, true).inject(dose, 60, false)) == 1, "sneaking must only renew the time");
+        Genome graft = all.inject(dose.withGraft(), 60, true);
+        h.assertTrue(graft.inject(dose, 60, true).equals(graft), "a temporary dose must not change a graft");
+        h.assertTrue(level(graft.inject(dose.withGraft(), 60, true)) == 2, "a grafted dose raises a graft");
+        var fixed = h.getLevel().registryAccess().lookupOrThrow(Protein.KEY).listElements().map(p -> p.key().identifier())
+                .filter(id -> !ProteinData.of(id, 1).resolve(h.getLevel().registryAccess()).scales()).map(net.minecraft.resources.Identifier::getPath).sorted().toList();
+        h.assertTrue(fixed.isEmpty(), "proteins that gain nothing from levels: " + fixed);
+        h.succeed();
+    }
+
+    private static int level(Genome genome) { return genome.entries().getFirst().data().potency(); }
+
     private static void genome(GameTestHelper h) {
-        ProteinData made = ProteinData.deNovo(Map.of(Amino.ORGANIC, 8, Amino.STRUCTURAL, 8));
-        Genome genome = Genome.EMPTY.inject(ProteinData.of(GeneticEngineering.id("ferritin"), 2), 60).inject(made.withGraft(), 60);
+        ProteinData made = ProteinData.deNovo(Map.of(Amino.ORGANIC, 8, Amino.STRUCTURAL, 8), 1);
+        Genome genome = Genome.EMPTY.inject(ProteinData.of(GeneticEngineering.id("ferritin"), 2), 60, true).inject(made.withGraft(), 60, true);
         var json = Genome.CODEC.encodeStart(JsonOps.INSTANCE, genome).getOrThrow();
         h.assertTrue(Genome.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow().equals(genome), "genome changes when saved");
         h.assertTrue(genome.load(h.getLevel().registryAccess()) > 0, "genome has no load");
+        ProteinData unobtin = ProteinData.of(GeneticEngineering.id("unobtin"), 1), harmonin = ProteinData.of(GeneticEngineering.id("harmonin"), 3);
+        int load = new Genome(6, java.util.List.of()).inject(unobtin, 60, true).inject(harmonin, 60, true).load(h.getLevel().registryAccess());
+        h.assertTrue(load == 85 + 40, "Harmonin III must take 35% off the 130 of Unobtin and nothing off itself, got " + load);
         h.succeed();
     }
 }

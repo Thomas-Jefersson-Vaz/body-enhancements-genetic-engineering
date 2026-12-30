@@ -22,7 +22,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -42,6 +45,9 @@ public final class GenomeEvents {
         long lastCombat = Long.MIN_VALUE / 2;
         long nextTeleport;
         int stage;
+        boolean sneaking;
+        Vec3 ground;
+        ServerLevel groundLevel;
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -51,6 +57,14 @@ public final class GenomeEvents {
 
     private static State state(Player player) { return STATES.computeIfAbsent(player.getUUID(), k -> new State()); }
 
+    /** Level of an ability at work right now, 0 without it. Server only. */
+    static int level(Player player, Ability ability) { return state(player).abilities.getOrDefault(ability, 0); }
+
+    static boolean rejecting(Player player) { return state(player).stage > 0; }
+
+    /** Last solid place where the player stood in this dimension, or null. */
+    static Vec3 ground(ServerPlayer player) { return state(player).groundLevel == player.level() ? state(player).ground : null; }
+
     @SubscribeEvent
     public static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive()) return;
@@ -58,13 +72,19 @@ public final class GenomeEvents {
         if (player.tickCount % 5 == 0 && state.abilities.containsKey(Ability.MAGNET) && !player.isShiftKeyDown()) magnet(player, state);
 
         Genome genome = player.getData(ModRegistry.GENOME);
+        boolean turned = state.sneaking != player.isShiftKeyDown();
+        state.sneaking = player.isShiftKeyDown();
         if (player.tickCount % 20 == 0) {
+            if (player.onGround() && !player.isPassenger() && !player.level().noCollision(player, player.getBoundingBox().move(0, -0.1, 0))) {
+                state.ground = player.position();
+                state.groundLevel = player.level();
+            }
             Genome aged = genome.age();
             if (aged != genome) player.setData(ModRegistry.GENOME, aged);
             int stage = Balance.rejectionStage(express(player, aged, state), aged.capacity());
+            rejection(player, player.level(), state, stage); // first, so Panacein knows whether the genome is still overloaded
             passives(player, player.level(), state);
-            rejection(player, player.level(), state, stage);
-        } else if (player.tickCount % 5 == 0 && genome.entries().stream().anyMatch(e -> e.data().promoter() != Promoter.CONSTITUTIVE)) {
+        } else if (turned && state.abilities.size() + state.applied.size() > 0 || player.tickCount % 5 == 0 && genome.entries().stream().anyMatch(e -> e.data().promoter() != Promoter.CONSTITUTIVE)) {
             // Conditional genes react within a quarter of a second, or a fall would be over before they express.
             express(player, genome, state);
         }
@@ -75,13 +95,11 @@ public final class GenomeEvents {
         var access = player.level().registryAccess();
         Map<Identifier, Holder<Attribute>> wanted = new HashMap<>();
         state.abilities.clear();
-        int load = 0;
 
         for (Genome.Entry entry : genome.entries()) {
             var data = entry.data();
             var protein = data.resolve(access);
             if (protein == null) continue;
-            load += Balance.load(protein.instability(), data.potency(), data.promoter(), data.graft());
             if (!expressed(player, data.promoter(), state)) continue;
 
             int i = 0;
@@ -89,9 +107,10 @@ public final class GenomeEvents {
                 Identifier id = GeneticEngineering.id("genome/" + data.key() + "/" + i++);
                 AttributeInstance attribute = player.getAttribute(m.attribute());
                 if (attribute == null) continue;
-                wanted.put(id, m.attribute());
                 AttributeModifier now = attribute.getModifier(id);
                 double amount = m.at(data.potency());
+                if (m.attribute().is(Attributes.SCALE) && amount > 0 && !roomToGrow(player, now == null ? 1 + amount : 1)) continue;
+                wanted.put(id, m.attribute());
                 if (now == null || now.amount() != amount) {
                     attribute.removeModifier(id);
                     attribute.addTransientModifier(new AttributeModifier(id, amount, m.operation()));
@@ -110,7 +129,12 @@ public final class GenomeEvents {
         state.applied.clear();
         state.applied.putAll(wanted);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
-        return load;
+        return genome.load(access);
+    }
+
+    /** Titanin: sneaking shrinks the player back, and a low ceiling never crushes them. */
+    private static boolean roomToGrow(ServerPlayer player, double factor) {
+        return !player.isShiftKeyDown() && player.level().noCollision(player, player.getDimensions(Pose.STANDING).scale((float) factor).makeBoundingBox(player.position()).deflate(1.0E-7));
     }
 
     private static boolean expressed(ServerPlayer player, Promoter promoter, State state) {
@@ -129,6 +153,17 @@ public final class GenomeEvents {
     private static void passives(ServerPlayer player, ServerLevel level, State state) {
         Map<Ability, Integer> has = state.abilities;
         if (has.containsKey(Ability.REGENERATION)) player.heal(0.5F * has.get(Ability.REGENERATION));
+        if (has.containsKey(Ability.FIRE_HEALING) && (player.isOnFire() || player.isInLava())) player.heal(has.get(Ability.FIRE_HEALING));
+        if (has.containsKey(Ability.WATER_HEALING) && player.isInWater()) player.heal(has.get(Ability.WATER_HEALING));
+        int sight = has.getOrDefault(Ability.CLEAR_SIGHT, 0);
+        if (sight >= 2) {
+            player.removeEffect(MobEffects.BLINDNESS);
+            player.removeEffect(MobEffects.DARKNESS);
+        }
+        if (sight >= 3) {
+            for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(12)))
+                mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, true, false, false));
+        }
         if (has.containsKey(Ability.PHOTOSYNTHESIS) && player.tickCount % 100 == 0 && level.isBrightOutside() && level.canSeeSky(player.blockPosition()))
             player.getFoodData().eat(has.get(Ability.PHOTOSYNTHESIS), 0.5F);
         if (has.containsKey(Ability.SONAR)) {
@@ -140,7 +175,8 @@ public final class GenomeEvents {
             player.removeEffect(MobEffects.POISON);
             player.removeEffect(MobEffects.DARKNESS);
         }
-        if (has.containsKey(Ability.HYDROPHOBIC) && player.isInWater()) player.hurtServer(level, player.damageSources().drown(), 1.0F);
+        ProteinEvents.second(player, level);
+        if (has.getOrDefault(Ability.HYDROPHOBIC, 0) == 1 && player.isInWater()) player.hurtServer(level, player.damageSources().drown(), 1.0F);
     }
 
     private static void rejection(ServerPlayer player, ServerLevel level, State state, int stage) {
@@ -178,7 +214,7 @@ public final class GenomeEvents {
         ServerLevel level = player.level();
         if (potency == null || level.getGameTime() < state.nextTeleport || player.isPassenger()) return;
 
-        double range = Config.TELEPORT_RANGE.get() * (1 + 0.5 * (potency - 1));
+        double range = Config.TELEPORT_RANGE.get() * Balance.strength(potency);
         Vec3 eye = player.getEyePosition(), look = player.getLookAngle();
         double reach = level.clip(new ClipContext(eye, eye.add(look.scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
                 .getLocation().distanceTo(eye);
@@ -204,7 +240,10 @@ public final class GenomeEvents {
     @SubscribeEvent
     public static void combat(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && event.getSource().getEntity() != null) state(p).lastCombat = p.level().getGameTime();
-        if (event.getSource().getEntity() instanceof ServerPlayer p && event.getEntity() != p) state(p).lastCombat = p.level().getGameTime();
+        if (event.getSource().getEntity() instanceof ServerPlayer p && event.getEntity() != p) {
+            state(p).lastCombat = p.level().getGameTime();
+            if (event.getSource().getDirectEntity() == p && state(p).abilities.getOrDefault(Ability.IGNITION, 0) >= 3) event.getEntity().igniteForSeconds(4);
+        }
     }
 
     /** Fires on death and when returning from the End. Chaperones always survive; temporary proteins do not survive death. */

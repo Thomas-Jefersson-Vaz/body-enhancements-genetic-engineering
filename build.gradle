@@ -35,8 +35,9 @@ neoForge {
 }
 
 dependencies {
-    // Only the API: JEI is optional at runtime.
+    // JEI and GuideME are optional at runtime.
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    compileOnly("org.appliedenergistics:guideme:${guideme_version}") { transitive = false }
 
     testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -75,7 +76,7 @@ if (project.hasProperty('packDir')) {
         packtest { compileClasspath += main.output + main.compileClasspath }
     }
     dependencies {
-        packtestCompileOnly fileTree(dir: "${packDir}/mods", includes: ['appliedenergistics2-*.jar', 'enderio-*.jar', 'pipez-*.jar'])
+        packtestCompileOnly fileTree(dir: "${packDir}/mods", includes: ['appliedenergistics2-*.jar', 'enderio-*.jar', 'pipez-*.jar', 'guideme-*.jar'])
     }
     tasks.register('packtestJar', Jar) {
         destinationDirectory = layout.buildDirectory.dir('packtest') // build.bat copies build/libs to dist

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.mikrolabs.geneticengineering.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["LivingEntityMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

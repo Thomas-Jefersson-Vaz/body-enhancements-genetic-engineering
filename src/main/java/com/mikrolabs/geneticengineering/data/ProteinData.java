@@ -43,9 +43,11 @@ public record ProteinData(Identifier protein, int potency, boolean graft, Promot
         return new ProteinData(id, potency, false, Promoter.CONSTITUTIVE, Map.of());
     }
 
-    public static ProteinData deNovo(Map<Amino, Integer> comp) {
-        return new ProteinData(DE_NOVO, 1, false, Promoter.CONSTITUTIVE, DeNovo.clamp(comp));
+    public static ProteinData deNovo(Map<Amino, Integer> comp, int potency) {
+        return new ProteinData(DE_NOVO, potency, false, Promoter.CONSTITUTIVE, DeNovo.clamp(comp));
     }
+
+    public ProteinData withPotency(int level) { return new ProteinData(protein, level, graft, promoter, composition); }
 
     public ProteinData withGraft() { return new ProteinData(protein, potency, true, promoter, composition); }
 
@@ -72,16 +74,16 @@ public record ProteinData(Identifier protein, int potency, boolean graft, Promot
             List<Protein.Modifier> mods = new ArrayList<>();
             DeNovo.traits(composition).forEach((trait, v) -> {
                 switch (trait) {
-                    case ARMOR -> mods.add(new Protein.Modifier(Attributes.ARMOR, v, false, true));
-                    case SPEED -> mods.add(new Protein.Modifier(Attributes.MOVEMENT_SPEED, v, true, true));
-                    case HEALTH -> mods.add(new Protein.Modifier(Attributes.MAX_HEALTH, v, false, true));
-                    case MINING -> mods.add(new Protein.Modifier(Attributes.BLOCK_BREAK_SPEED, v, true, true));
-                    case DAMAGE -> mods.add(new Protein.Modifier(Attributes.ATTACK_DAMAGE, v, false, true));
+                    case ARMOR -> mods.add(new Protein.Modifier(Attributes.ARMOR, v, false));
+                    case SPEED -> mods.add(new Protein.Modifier(Attributes.MOVEMENT_SPEED, v, true));
+                    case HEALTH -> mods.add(new Protein.Modifier(Attributes.MAX_HEALTH, v, false));
+                    case MINING -> mods.add(new Protein.Modifier(Attributes.BLOCK_BREAK_SPEED, v, true));
+                    case DAMAGE -> mods.add(new Protein.Modifier(Attributes.ATTACK_DAMAGE, v, false));
                     case REACH -> {
-                        mods.add(new Protein.Modifier(Attributes.BLOCK_INTERACTION_RANGE, v, false, true));
-                        mods.add(new Protein.Modifier(Attributes.ENTITY_INTERACTION_RANGE, v / 2, false, true));
+                        mods.add(new Protein.Modifier(Attributes.BLOCK_INTERACTION_RANGE, v, false));
+                        mods.add(new Protein.Modifier(Attributes.ENTITY_INTERACTION_RANGE, v / 2, false));
                     }
-                    case TOUGHNESS -> mods.add(new Protein.Modifier(Attributes.ARMOR_TOUGHNESS, v, false, true));
+                    case TOUGHNESS -> mods.add(new Protein.Modifier(Attributes.ARMOR_TOUGHNESS, v, false));
                 }
             });
             return new Resolved(DeNovo.tier(composition), DeNovo.color(composition), DeNovo.instability(composition), DE_NOVO_SECONDS,
@@ -98,5 +100,11 @@ public record ProteinData(Identifier protein, int potency, boolean graft, Promot
     }
 
     public record Resolved(int tier, int color, int instability, int seconds, List<Protein.Effect> effects,
-            List<Protein.Modifier> attributes, Set<Ability> abilities) {}
+            List<Protein.Modifier> attributes, Set<Ability> abilities) {
+        /** Whether a higher level does anything: night vision and fire immunity never get stronger. */
+        public boolean scales() {
+            return attributes.stream().anyMatch(Protein.Modifier::scales) || abilities.stream().anyMatch(Ability::scales)
+                    || effects.stream().anyMatch(e -> e.amplifier() > 0);
+        }
+    }
 }

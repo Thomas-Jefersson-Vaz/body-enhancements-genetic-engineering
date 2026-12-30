@@ -1,5 +1,6 @@
 {
   "values": [
+    "minecraft:recovery_compass",
     {
       "id": "powah:crystal_spirited",
       "required": false

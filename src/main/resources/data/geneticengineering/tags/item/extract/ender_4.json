@@ -1,7 +1,6 @@
 {
   "values": [
     "minecraft:shulker_shell",
-    "minecraft:dragon_breath",
     "minecraft:echo_shard",
     {
       "id": "#c:ingots/enderium",

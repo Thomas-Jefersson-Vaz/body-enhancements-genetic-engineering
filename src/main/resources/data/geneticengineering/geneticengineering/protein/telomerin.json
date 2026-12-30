@@ -1,0 +1,15 @@
+{
+  "tier": 4,
+  "color": 15255146,
+  "source": "geneticengineering:source/telomerin",
+  "sequence": {
+    "stellar": 16,
+    "organic": 64,
+    "volatile": 16
+  },
+  "instability": 70,
+  "seconds": 1200,
+  "abilities": [
+    "death_save"
+  ]
+}

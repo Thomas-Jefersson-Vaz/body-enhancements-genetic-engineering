@@ -3,7 +3,9 @@ package com.mikrolabs.geneticengineering.data;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.mikrolabs.geneticengineering.core.Ability;
 import com.mikrolabs.geneticengineering.core.Balance;
+import com.mikrolabs.geneticengineering.core.Promoter;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -38,21 +40,44 @@ public record Genome(int chaperones, List<Entry> entries) {
 
     public int load(RegistryAccess access) {
         int sum = 0;
-        for (Entry e : entries) sum += e.data().load(access);
+        for (Entry e : entries) sum += load(e, access);
         return sum;
+    }
+
+    /** What one entry weighs here, after Harmonin. */
+    public int load(Entry e, RegistryAccess access) {
+        int load = e.data().load(access);
+        return has(e, Ability.HARMONY, access) ? load : (int) Math.ceil(load * (1 - Balance.harmony(level(Ability.HARMONY, access))) - 1e-9);
+    }
+
+    /** Highest level of an ability among the proteins that always work, 0 without it. A load that depended on a promoter would flip rejection on and off. */
+    public int level(Ability ability, RegistryAccess access) {
+        return entries.stream().filter(e -> e.data().promoter() == Promoter.CONSTITUTIVE && has(e, ability, access)).mapToInt(e -> e.data().potency()).max().orElse(0);
+    }
+
+    public static boolean has(Entry e, Ability ability, RegistryAccess access) {
+        var protein = e.data().resolve(access);
+        return protein != null && protein.abilities().contains(ability);
     }
 
     public boolean canAccept(ProteinData data) {
         return entries.size() < slots() || entries.stream().anyMatch(e -> e.data().sameMolecule(data));
     }
 
-    /** Re-injecting the same molecule refreshes it instead of stacking. A temporary dose never downgrades a graft. */
-    public Genome inject(ProteinData data, int seconds) {
+    /**
+     * Re-injecting the same molecule renews it and never lowers its level. With {@code stack} two equal doses make the next level, as far as the Chaperones allow.
+     * Only a grafted dose changes a graft.
+     */
+    public Genome inject(ProteinData data, int seconds, boolean stack) {
         List<Entry> next = new ArrayList<>(entries);
         for (int i = 0; i < next.size(); i++) {
             Entry old = next.get(i);
             if (old.data().sameMolecule(data)) {
                 if (old.permanent() && !data.graft()) return this;
+                if (old.data().graft() == data.graft()) {
+                    int had = old.data().potency(), dose = data.potency();
+                    data = data.withPotency(stack ? Balance.stack(had, dose, chaperones) : Math.max(had, dose));
+                }
                 next.set(i, new Entry(data, data.graft() ? -1 : seconds));
                 return new Genome(chaperones, next);
             }

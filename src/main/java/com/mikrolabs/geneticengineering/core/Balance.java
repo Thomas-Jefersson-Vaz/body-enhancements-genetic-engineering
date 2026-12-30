@@ -38,17 +38,29 @@ public final class Balance {
         return 1 << Math.min(MAX_TIER, Math.max(0, matrixTier));
     }
 
-    /** Potency is deterministic on purpose: autocrafting needs predictable outputs. */
-    public static int potency(int matrixTier, int proteinTier) {
-        return Math.min(MAX_POTENCY, 1 + Math.max(0, matrixTier + 1 - proteinTier) / 2);
-    }
+    /** Each level above I works like one tier more. The best matrix makes everything. */
+    public static int workTier(int proteinTier, int potency) { return Math.min(MAX_TIER + 1, proteinTier + potency - 1); }
 
     public static int slots(int chaperoneLevel) { return 3 + chaperoneLevel; }
 
     public static int capacity(int chaperoneLevel) { return 100 + 50 * chaperoneLevel; }
 
+    /** Bonuses and load grow together, so a higher level saves slots, never capacity. */
+    public static double strength(int potency) { return 1.0 + 0.5 * (potency - 1); }
+
+    /** Highest level reached by injecting the same protein again. */
+    public static int stackLimit(int chaperoneLevel) { return chaperoneLevel >= 4 ? 3 : chaperoneLevel >= 2 ? 2 : 1; }
+
+    /** Two equal doses make the next level, so weak ampoules alone never reach III. */
+    public static int stack(int had, int dose, int chaperoneLevel) {
+        return Math.max(Math.max(had, dose), had == dose ? Math.min(had + 1, stackLimit(chaperoneLevel)) : 0);
+    }
+
+    /** Share of the load that Harmonin takes off every other protein: 15%, 25%, 35%. */
+    public static double harmony(int potency) { return potency == 0 ? 0 : 0.05 + 0.1 * potency; }
+
     public static int load(int instability, int potency, Promoter promoter, boolean graft) {
-        double v = instability * (1.0 + 0.25 * (potency - 1)) * promoter.loadFactor() * (graft ? 1.25 : 1.0);
+        double v = instability * strength(potency) * promoter.loadFactor() * (graft ? 1.25 : 1.0);
         return (int) Math.ceil(v - 1e-9);
     }
 

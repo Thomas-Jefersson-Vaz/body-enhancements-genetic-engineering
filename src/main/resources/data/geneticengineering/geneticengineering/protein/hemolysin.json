@@ -1,0 +1,15 @@
+{
+  "tier": 5,
+  "color": 11735598,
+  "source": "geneticengineering:source/hemolysin",
+  "sequence": {
+    "stellar": 48,
+    "organic": 64,
+    "volatile": 48
+  },
+  "instability": 80,
+  "seconds": 1200,
+  "abilities": [
+    "lifesteal"
+  ]
+}

@@ -17,8 +17,20 @@
   ],
   "key": {
     "X": "geneticengineering:stellar_amino",
-    "O": "geneticengineering:organic_amino",
-    "E": "geneticengineering:ender_amino",
+    "O": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:organic_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:ender_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
     "A": "#c:ingots/allthemodium"
   },
   "result": {

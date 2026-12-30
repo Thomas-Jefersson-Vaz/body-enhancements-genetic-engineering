@@ -3,6 +3,7 @@ package com.mikrolabs.geneticengineering.client;
 import com.mikrolabs.geneticengineering.ActivatePayload;
 import com.mikrolabs.geneticengineering.ModRegistry;
 import com.mikrolabs.geneticengineering.GeneticEngineering;
+import com.mikrolabs.geneticengineering.Gliding;
 import com.mikrolabs.geneticengineering.core.Balance;
 import com.mikrolabs.geneticengineering.data.Genome;
 
@@ -45,6 +46,9 @@ public final class GeneticEngineeringClient {
     private static void keys() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
+        // Vanilla moves the player on the client, so the push of Glidin II and III has to happen here too.
+        int glide = mc.player.isFallFlying() ? Gliding.level(mc.player) : 0;
+        if (glide > 1) mc.player.addDeltaMovement(mc.player.getLookAngle().scale(0.01 * (glide - 1)));
         while (ACTIVATE.consumeClick()) ClientPacketDistributor.sendToServer(new ActivatePayload());
         while (GENOME.consumeClick()) mc.setScreen(new GenomeScreen());
     }

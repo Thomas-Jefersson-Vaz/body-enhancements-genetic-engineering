@@ -7,9 +7,27 @@
     "EVE"
   ],
   "key": {
-    "V": "geneticengineering:volatile_amino",
-    "E": "geneticengineering:ender_amino",
-    "O": "geneticengineering:organic_amino",
+    "V": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:volatile_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:ender_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
+    "O": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:organic_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
     "A": "minecraft:dragon_breath"
   },
   "result": {

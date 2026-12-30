@@ -1,0 +1,15 @@
+{
+  "tier": 5,
+  "color": 10215482,
+  "source": "geneticengineering:source/auxin",
+  "sequence": {
+    "stellar": 32,
+    "organic": 64,
+    "crystalline": 32
+  },
+  "instability": 50,
+  "seconds": 1800,
+  "abilities": [
+    "crop_growth"
+  ]
+}

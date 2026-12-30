@@ -82,7 +82,7 @@ public class GenomeScreen extends Screen {
             pair(g, name(data), TEXT, time, e.permanent() ? 0xFF54D6A8 : MUTED, x + 8, row);
             boolean conditional = data.promoter() != Promoter.CONSTITUTIVE;
             String about = conditional ? Component.translatable("item.geneticengineering.promoter_" + data.promoter().id()).getString() : effect(data, protein); // the tooltip explains the condition
-            pair(g, about, conditional ? 0xFFCBA2EC : MUTED, Component.translatable("screen.geneticengineering.weight", data.load(access)), MUTED, x + 8, row + 10);
+            pair(g, about, conditional ? 0xFFCBA2EC : MUTED, Component.translatable("screen.geneticengineering.weight", genome.load(e, access)), MUTED, x + 8, row + 10);
             if (over) tooltip(g, rowTooltip(data, protein), mouseX, mouseY);
             row += pitch;
         }
@@ -123,11 +123,11 @@ public class GenomeScreen extends Screen {
         return Component.translatable("item.geneticengineering.ampoule.short", data.name(), "I".repeat(data.potency())).getString();
     }
 
-    /** Descriptions give the numbers of level I, so higher levels and invented proteins list the real ones. */
+    /** Invented proteins, and datapack proteins without a text for this level, list their bonuses. */
     private static String effect(ProteinData data, ProteinData.Resolved protein) {
-        if (protein != null && !protein.attributes().isEmpty() && (data.isDeNovo() || data.potency() > 1))
+        if (protein != null && !protein.attributes().isEmpty() && (data.isDeNovo() || data.potency() > 1 && !Protein.hasLevelText(data.protein(), data.potency())))
             return bonuses(data, protein).stream().map(Component::getString).collect(Collectors.joining(", "));
-        return data.isDeNovo() ? "" : Protein.description(data.protein()).getString();
+        return data.isDeNovo() ? "" : Protein.description(data.protein(), data.potency()).getString();
     }
 
     private static List<Component> bonuses(ProteinData data, ProteinData.Resolved protein) {
@@ -141,7 +141,7 @@ public class GenomeScreen extends Screen {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.literal(fullName(data)));
         AmpouleItem.describe(data, lines::add);
-        if (protein != null && data.potency() > 1 && !protein.attributes().isEmpty()) {
+        if (protein != null && data.potency() > 1 && !Protein.hasLevelText(data.protein(), data.potency()) && !protein.attributes().isEmpty()) {
             lines.add(Component.translatable("screen.geneticengineering.level", "I".repeat(data.potency())).withColor(GRAY));
             lines.addAll(bonuses(data, protein));
         }

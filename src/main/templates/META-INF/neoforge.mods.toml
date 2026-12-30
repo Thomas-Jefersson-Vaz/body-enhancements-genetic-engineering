@@ -11,6 +11,9 @@ Genetic engineering for daily play: extract amino acids, sequence rare materials
 Balanced around the All the Mods 11 progression curve.
 '''
 
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
@@ -31,3 +34,10 @@ type="optional"
 versionRange="[29.0,)"
 ordering="AFTER"
 side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="guideme"
+type="optional"
+versionRange="[26.1,)"
+ordering="NONE"
+side="BOTH"

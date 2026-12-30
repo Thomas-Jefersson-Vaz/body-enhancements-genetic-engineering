@@ -8,9 +8,11 @@ import com.mikrolabs.geneticengineering.ModRegistry;
 import com.mikrolabs.geneticengineering.GeneticEngineering;
 import com.mikrolabs.geneticengineering.client.MachineScreen;
 import com.mikrolabs.geneticengineering.core.Amino;
+import com.mikrolabs.geneticengineering.core.Balance;
 import com.mikrolabs.geneticengineering.data.Extraction;
 import com.mikrolabs.geneticengineering.data.Protein;
 import com.mikrolabs.geneticengineering.data.ProteinData;
+import com.mikrolabs.geneticengineering.item.AminoItem;
 import com.mikrolabs.geneticengineering.item.AmpouleItem;
 import com.mikrolabs.geneticengineering.item.SequenceItem;
 
@@ -54,6 +56,10 @@ public final class GeneticEngineeringJei implements IModPlugin {
         registration.registerSubtypeInterpreter(ModRegistry.AMPOULE.get(), new ISubtypeInterpreter<ItemStack>() {
             @Override
             public @Nullable Object getSubtypeData(ItemStack stack, UidContext context) { return stack.get(ModRegistry.PROTEIN.get()); }
+        });
+        for (var amino : ModRegistry.AMINOS.values()) registration.registerSubtypeInterpreter(amino.get(), new ISubtypeInterpreter<ItemStack>() {
+            @Override
+            public @Nullable Object getSubtypeData(ItemStack stack, UidContext context) { return stack.get(ModRegistry.LEVEL.get()); }
         });
         registration.registerSubtypeInterpreter(ModRegistry.SEQUENCE_ITEM.get(), new ISubtypeInterpreter<ItemStack>() {
             @Override
@@ -107,15 +113,15 @@ public final class GeneticEngineeringJei implements IModPlugin {
         // Extraction: one page per family and yield, cycling through every matching item.
         List<Display> extraction = new ArrayList<>();
         for (Amino amino : Amino.values()) {
-            for (int yield = 1; yield <= 64; yield++) {
+            for (int level = 1; level <= Balance.MAX_POTENCY; level++) for (int yield = 1; yield <= 64; yield++) {
                 List<ItemStack> sources = new ArrayList<>();
                 for (Item item : BuiltInRegistries.ITEM) {
                     ItemStack stack = new ItemStack(item);
                     Extraction ex = Extraction.of(stack);
-                    if (ex != null && ex.amino() == amino && ex.amount() == yield) sources.add(stack);
+                    if (ex != null && ex.equals(new Extraction(amino, yield, level))) sources.add(stack);
                 }
                 if (!sources.isEmpty())
-                    extraction.add(new Display(List.of(sources), new ItemStack(ModRegistry.AMINOS.get(amino).get(), yield), amino.tier()));
+                    extraction.add(new Display(List.of(sources), AminoItem.create(amino, level, yield), new Extraction(amino, yield, level).tier()));
             }
         }
         registration.addRecipes(EXTRACTION, extraction);
@@ -132,10 +138,13 @@ public final class GeneticEngineeringJei implements IModPlugin {
             ItemStack sequence = SequenceItem.create(id);
             sequencing.add(new Display(List.of(sources, List.of(new ItemStack(ModRegistry.TEMPLATE.get()))), sequence, p.tier()));
 
-            List<List<ItemStack>> inputs = new ArrayList<>();
-            inputs.add(List.of(sequence));
-            p.sequence().forEach((a, n) -> inputs.add(List.of(new ItemStack(ModRegistry.AMINOS.get(a).get(), n))));
-            synthesis.add(new Display(inputs, AmpouleItem.create(ProteinData.of(id, 1), 0xFF000000 | p.color()), p.tier()));
+            for (int l = 1; l <= Balance.MAX_POTENCY; l++) {
+                int potency = l;
+                List<List<ItemStack>> inputs = new ArrayList<>();
+                inputs.add(List.of(sequence));
+                p.sequence().forEach((a, n) -> inputs.add(List.of(AminoItem.create(a, potency, n))));
+                synthesis.add(new Display(inputs, AmpouleItem.create(ProteinData.of(id, l), 0xFF000000 | p.color()), Balance.workTier(p.tier(), l)));
+            }
         });
         registration.addRecipes(SEQUENCING, sequencing);
         registration.addRecipes(SYNTHESIS, synthesis);

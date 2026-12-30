@@ -16,7 +16,13 @@
     "XIX"
   ],
   "key": {
-    "X": "geneticengineering:stellar_amino",
+    "X": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:stellar_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
     "M": "geneticengineering:matrix_5",
     "I": "#c:ingots/unobtainium"
   },

@@ -1,0 +1,16 @@
+{
+  "tier": 6,
+  "color": 8382688,
+  "source": "geneticengineering:source/harmonin",
+  "sequence": {
+    "stellar": 64,
+    "crystalline": 64,
+    "conductive": 64,
+    "organic": 32
+  },
+  "instability": 20,
+  "seconds": 1800,
+  "abilities": [
+    "harmony"
+  ]
+}

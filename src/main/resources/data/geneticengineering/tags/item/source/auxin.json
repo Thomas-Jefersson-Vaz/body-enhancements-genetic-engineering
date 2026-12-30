@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:sniffer_egg",
+    {
+      "id": "mysticalagriculture:supremium_essence",
+      "required": false
+    }
+  ]
+}

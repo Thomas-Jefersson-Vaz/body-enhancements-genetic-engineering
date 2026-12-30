@@ -1,6 +1,35 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "geneticengineering:item/ender_amino"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "geneticengineering:item/ender_amino"
+      },
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "geneticengineering:level",
+        "cases": [
+          {
+            "when": 2,
+            "model": {
+              "type": "minecraft:model",
+              "model": "geneticengineering:item/level_2"
+            }
+          },
+          {
+            "when": 3,
+            "model": {
+              "type": "minecraft:model",
+              "model": "geneticengineering:item/level_3"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
   }
 }

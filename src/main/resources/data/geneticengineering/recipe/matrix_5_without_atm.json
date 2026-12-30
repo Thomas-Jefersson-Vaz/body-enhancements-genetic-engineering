@@ -13,7 +13,25 @@
     "XMX"
   ],
   "key": {
-    "X": "geneticengineering:stellar_amino",
+    "X": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:stellar_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:stellar_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
     "M": "geneticengineering:matrix_4",
     "I": "minecraft:netherite_block"
   },

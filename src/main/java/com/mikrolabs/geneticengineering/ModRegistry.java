@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import com.mikrolabs.geneticengineering.core.Ability;
 import com.mikrolabs.geneticengineering.core.Amino;
 import com.mikrolabs.geneticengineering.core.Balance;
 import com.mikrolabs.geneticengineering.core.Promoter;
+import com.mikrolabs.geneticengineering.data.Codecs;
 import com.mikrolabs.geneticengineering.data.Extraction;
 import com.mikrolabs.geneticengineering.data.Genome;
 import com.mikrolabs.geneticengineering.data.Protein;
@@ -16,6 +18,7 @@ import com.mikrolabs.geneticengineering.data.ProteinData;
 import com.mikrolabs.geneticengineering.item.AminoItem;
 import com.mikrolabs.geneticengineering.item.AmpouleItem;
 import com.mikrolabs.geneticengineering.item.ChaperoneItem;
+import com.mikrolabs.geneticengineering.item.GuideItem;
 import com.mikrolabs.geneticengineering.item.ModifierItem;
 import com.mikrolabs.geneticengineering.item.SequenceItem;
 import com.mikrolabs.geneticengineering.item.SerumItem;
@@ -23,6 +26,7 @@ import com.mikrolabs.geneticengineering.machine.MachineBlock;
 import com.mikrolabs.geneticengineering.machine.MachineBlockEntity;
 import com.mikrolabs.geneticengineering.machine.MachineKind;
 import com.mikrolabs.geneticengineering.machine.MachineMenu;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -63,12 +67,19 @@ public final class ModRegistry {
 
     public static final Supplier<DataComponentType<ProteinData>> PROTEIN = COMPONENTS.registerComponentType("protein",
             b -> b.persistent(ProteinData.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(ProteinData.CODEC)));
+    /** Level of an amino acid; absent for level I. */
+    public static final Supplier<DataComponentType<Integer>> LEVEL = COMPONENTS.registerComponentType("level",
+            b -> b.persistent(Codec.intRange(1, Balance.MAX_POTENCY)).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final Supplier<DataComponentType<Identifier>> SEQUENCE = COMPONENTS.registerComponentType("sequence",
             b -> b.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC));
 
     public static final Supplier<AttachmentType<Genome>> GENOME = ATTACHMENTS.register("genome",
             () -> AttachmentType.builder(() -> Genome.EMPTY).serialize(Genome.MAP_CODEC)
                     .sync((holder, to) -> holder == to, ByteBufCodecs.fromCodec(Genome.CODEC)).build());
+
+    /** Game time at which Telomerin and Voidin work again. Kept after death, or dying would recharge them. */
+    public static final Supplier<AttachmentType<Map<Ability, Long>>> COOLDOWNS = ATTACHMENTS.register("cooldowns",
+            () -> AttachmentType.<Map<Ability, Long>>builder(() -> Map.of()).serialize(Codec.unboundedMap(Codecs.ABILITY, Codec.LONG).fieldOf("until")).copyOnDeath().build());
 
     // --- machines -------------------------------------------------------------------------------------------------
     public static final DeferredBlock<MachineBlock> EXTRACTOR = machine(MachineKind.EXTRACTOR);
@@ -109,6 +120,8 @@ public final class ModRegistry {
     public static final DeferredItem<SerumItem> STABILIZER = ITEMS.registerItem("stabilizer", p -> new SerumItem(false, p), p -> p.stacksTo(16));
     public static final DeferredItem<SerumItem> GENOME_PURGE = ITEMS.registerItem("genome_purge", p -> new SerumItem(true, p), p -> p.stacksTo(16));
 
+    public static final DeferredItem<GuideItem> GUIDE = ITEMS.registerItem("guide", GuideItem::new, p -> p.stacksTo(1));
+
     // --- sounds ---------------------------------------------------------------------------------------------------
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_INJECT = sound("inject");
     public static final DeferredHolder<SoundEvent, SoundEvent> SOUND_MACHINE = sound("machine_hum");
@@ -121,7 +134,8 @@ public final class ModRegistry {
             .title(Component.translatable("itemGroup.geneticengineering")).icon(() -> SYNTHESIZER.asItem().getDefaultInstance())
             .displayItems((params, out) -> {
                 ITEMS.getEntries().forEach(h -> {
-                    if (h.get() != AMPOULE.get() && h.get() != SEQUENCE_ITEM.get()) out.accept(h.get());
+                    if (h.get() != AMPOULE.get() && h.get() != SEQUENCE_ITEM.get() && (h.get() != GUIDE.get() || GuideItem.available())) out.accept(h.get());
+                    if (h.get() instanceof AminoItem a) for (int l = 2; l <= Balance.MAX_POTENCY; l++) out.accept(AminoItem.create(a.amino(), l, 1));
                 });
                 params.holders().lookupOrThrow(Protein.KEY).listElements()
                         .sorted(java.util.Comparator.comparingInt(h -> h.value().tier())).forEach(h -> {

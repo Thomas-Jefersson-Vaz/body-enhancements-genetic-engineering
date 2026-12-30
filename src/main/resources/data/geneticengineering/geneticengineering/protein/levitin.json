@@ -10,21 +10,23 @@
   "seconds": 900,
   "attributes": [
     {
-      "attribute": "minecraft:safe_fall_distance",
-      "amount": 8
-    },
-    {
       "attribute": "minecraft:jump_strength",
       "amount": 0.3,
       "multiply": true
+    },
+    {
+      "attribute": "minecraft:fall_damage_multiplier",
+      "amount": -0.5,
+      "multiply": true
+    },
+    {
+      "attribute": "minecraft:safe_fall_distance",
+      "amount": 8
     },
     {
       "attribute": "minecraft:step_height",
       "amount": 0.5,
       "scales": false
     }
-  ],
-  "abilities": [
-    "no_fall"
   ]
 }

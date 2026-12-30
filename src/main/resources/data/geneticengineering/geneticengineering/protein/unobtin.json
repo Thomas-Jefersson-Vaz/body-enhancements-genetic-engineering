@@ -8,7 +8,7 @@
     "crystalline": 64,
     "organic": 64
   },
-  "instability": 110,
+  "instability": 130,
   "seconds": 1800,
   "attributes": [
     {
@@ -24,9 +24,5 @@
       "attribute": "minecraft:armor_toughness",
       "amount": 12
     }
-  ],
-  "abilities": [
-    "regeneration",
-    "cleansing"
   ]
 }

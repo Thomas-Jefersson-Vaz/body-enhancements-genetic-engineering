@@ -7,7 +7,25 @@
     "VGV"
   ],
   "key": {
-    "V": "geneticengineering:volatile_amino",
+    "V": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:volatile_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:volatile_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
     "G": "#c:ingots/gold",
     "Q": "#c:gems/quartz",
     "M": "geneticengineering:matrix_1"

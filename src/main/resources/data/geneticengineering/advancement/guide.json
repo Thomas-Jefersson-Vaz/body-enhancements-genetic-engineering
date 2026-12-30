@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "guideme"
+    }
+  ],
+  "criteria": {
+    "extractor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "geneticengineering:extractor"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "geneticengineering:guide"
+    ]
+  }
+}

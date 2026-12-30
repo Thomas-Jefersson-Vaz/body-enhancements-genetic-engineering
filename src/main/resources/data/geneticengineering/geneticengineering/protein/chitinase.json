@@ -1,0 +1,15 @@
+{
+  "tier": 5,
+  "color": 10514748,
+  "source": "geneticengineering:source/chitinase",
+  "sequence": {
+    "stellar": 32,
+    "structural": 64,
+    "organic": 32
+  },
+  "instability": 60,
+  "seconds": 1200,
+  "abilities": [
+    "reflection"
+  ]
+}

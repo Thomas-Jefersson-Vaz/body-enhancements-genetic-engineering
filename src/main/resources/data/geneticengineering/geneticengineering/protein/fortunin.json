@@ -1,0 +1,22 @@
+{
+  "tier": 4,
+  "color": 3135067,
+  "source": "geneticengineering:source/fortunin",
+  "sequence": {
+    "stellar": 16,
+    "crystalline": 48,
+    "conductive": 32
+  },
+  "instability": 45,
+  "seconds": 1200,
+  "attributes": [
+    {
+      "attribute": "minecraft:luck",
+      "amount": 1,
+      "growth": 1
+    }
+  ],
+  "abilities": [
+    "experience"
+  ]
+}

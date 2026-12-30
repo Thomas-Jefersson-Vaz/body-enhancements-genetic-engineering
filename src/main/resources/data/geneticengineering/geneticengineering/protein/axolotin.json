@@ -1,0 +1,19 @@
+{
+  "tier": 3,
+  "color": 3130608,
+  "source": "geneticengineering:source/axolotin",
+  "sequence": {
+    "organic": 32,
+    "ender": 16
+  },
+  "instability": 35,
+  "seconds": 900,
+  "effects": [
+    {
+      "effect": "minecraft:water_breathing"
+    }
+  ],
+  "abilities": [
+    "water_healing"
+  ]
+}

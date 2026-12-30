@@ -1,0 +1,15 @@
+{
+  "tier": 6,
+  "color": 3874667,
+  "source": "geneticengineering:source/voidin",
+  "sequence": {
+    "stellar": 64,
+    "ender": 64,
+    "conductive": 48
+  },
+  "instability": 70,
+  "seconds": 1200,
+  "abilities": [
+    "void_return"
+  ]
+}

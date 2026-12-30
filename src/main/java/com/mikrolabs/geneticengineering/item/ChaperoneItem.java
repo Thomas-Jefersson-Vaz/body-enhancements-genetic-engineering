@@ -50,5 +50,7 @@ public class ChaperoneItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         out.accept(Component.translatable("tooltip.geneticengineering.chaperone", Balance.slots(tier), Balance.capacity(tier)).withStyle(ChatFormatting.GRAY));
+        if (Balance.stackLimit(tier) > 1)
+            out.accept(Component.translatable("tooltip.geneticengineering.chaperone.stack", "I".repeat(Balance.stackLimit(tier))).withStyle(ChatFormatting.GRAY));
     }
 }

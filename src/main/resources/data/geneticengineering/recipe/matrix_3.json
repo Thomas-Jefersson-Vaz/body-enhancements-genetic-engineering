@@ -7,9 +7,15 @@
     "EDE"
   ],
   "key": {
-    "E": "geneticengineering:ender_amino",
+    "E": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "geneticengineering:ender_amino",
+      "components": {
+        "geneticengineering:level": 3
+      }
+    },
     "D": "#c:gems/diamond",
-    "N": "minecraft:netherite_scrap",
+    "N": "#c:ingots/netherite",
     "M": "geneticengineering:matrix_2"
   },
   "result": {

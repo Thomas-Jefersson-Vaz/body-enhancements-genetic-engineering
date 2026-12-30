@@ -7,9 +7,63 @@
     "VCV"
   ],
   "key": {
-    "V": "geneticengineering:volatile_amino",
-    "C": "geneticengineering:conductive_amino",
-    "O": "geneticengineering:organic_amino",
+    "V": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:volatile_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:volatile_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
+    "C": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:conductive_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:conductive_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
+    "O": {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:organic_amino",
+          "components": {
+            "geneticengineering:level": 2
+          }
+        },
+        {
+          "neoforge:ingredient_type": "neoforge:components",
+          "items": "geneticengineering:organic_amino",
+          "components": {
+            "geneticengineering:level": 3
+          }
+        }
+      ]
+    },
     "A": "minecraft:ghast_tear"
   },
   "result": {

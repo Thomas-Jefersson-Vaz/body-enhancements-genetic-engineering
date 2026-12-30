@@ -3,10 +3,6 @@
     {
       "id": "allthetweaks:atm_star_shard",
       "required": false
-    },
-    {
-      "id": "allthemodium:piglich_heart",
-      "required": false
     }
   ]
 }

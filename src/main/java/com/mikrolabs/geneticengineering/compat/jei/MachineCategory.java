@@ -52,7 +52,10 @@ final class MachineCategory implements IRecipeCategory<Display> {
     @Override
     public void draw(Display recipe, IRecipeSlotsView slots, GuiGraphicsExtractor g, double mouseX, double mouseY) {
         int energy = type == GeneticEngineeringJei.EXTRACTION ? Balance.extractionEnergy(recipe.tier()) : Balance.energy(recipe.tier());
-        g.text(Minecraft.getInstance().font, Component.translatable("jei.geneticengineering.requirements", recipe.tier(), Math.max(0, recipe.tier() - 1),
-                String.format("%,d", energy)), 1, 24, 0xFF606060, false);
+        String cost = String.format("%,d", energy);
+        // The matrix, not the tier: every metal is tier 1, however rare, because the tier belongs to the amino acid family.
+        var text = recipe.tier() == 1 ? Component.translatable("jei.geneticengineering.requirements.none", cost)
+                : Component.translatable("jei.geneticengineering.requirements", Component.translatable("enchantment.level." + (recipe.tier() - 1)), cost);
+        g.text(Minecraft.getInstance().font, text, 1, 24, 0xFF606060, false);
     }
 }

@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 
 import com.mikrolabs.geneticengineering.Config;
 import com.mikrolabs.geneticengineering.ModRegistry;
+import com.mikrolabs.geneticengineering.core.Balance;
 import com.mikrolabs.geneticengineering.core.DeNovo;
 import com.mikrolabs.geneticengineering.core.Promoter;
 import com.mikrolabs.geneticengineering.data.Genome;
@@ -54,18 +55,35 @@ public class AmpouleItem extends Item {
             if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.geneticengineering.no_slots"), true);
             return InteractionResult.FAIL;
         }
+        if (inject(player, data).equals(player.getData(ModRegistry.GENOME))) {
+            if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.translatable("message.geneticengineering.no_gain"), true);
+            return InteractionResult.FAIL;
+        }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
+    }
+
+    /** The genome after this dose; unchanged when the dose would be wasted. Sneaking renews the time without raising the level. */
+    private static Genome inject(Player player, ProteinData data) {
+        Genome genome = player.getData(ModRegistry.GENOME);
+        var protein = data.resolve(player.level().registryAccess());
+        if (protein == null || !genome.canAccept(data)) return genome;
+        return genome.inject(data, Math.max(1, (int) (protein.seconds() * Config.DURATION.get())), protein.scales() && !player.isShiftKeyDown());
+    }
+
+    private static int level(Genome genome, ProteinData data) {
+        return genome.entries().stream().filter(e -> e.data().sameMolecule(data)).mapToInt(e -> e.data().potency()).findFirst().orElse(0);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         ProteinData data = stack.get(ModRegistry.PROTEIN.get());
         if (data != null && entity instanceof ServerPlayer player) {
-            var resolved = data.resolve(level.registryAccess());
-            Genome genome = player.getData(ModRegistry.GENOME);
-            if (resolved != null && genome.canAccept(data)) {
-                player.setData(ModRegistry.GENOME, genome.inject(data, Math.max(1, (int) (resolved.seconds() * Config.DURATION.get()))));
+            Genome genome = player.getData(ModRegistry.GENOME), next = inject(player, data);
+            if (!next.equals(genome)) {
+                player.setData(ModRegistry.GENOME, next);
+                int before = level(genome, data), after = level(next, data);
+                if (before > 0 && after > before) player.sendSystemMessage(Component.translatable("item.geneticengineering.ampoule.short", data.name(), "I".repeat(after)), true);
                 level.playSound(null, player.blockPosition(), ModRegistry.SOUND_INJECT.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
                 stack.consume(1, player);
             }
@@ -95,13 +113,13 @@ public class AmpouleItem extends Item {
     /** What the protein does, also shown by the genome screen. */
     public static void describe(ProteinData data, Consumer<Component> out) {
         if (data.isDeNovo()) {
-            DeNovo.traits(data.composition()).forEach((t, v) -> out.accept(Component.translatable(
+            DeNovo.traits(data.composition()).forEach((t, base) -> { double v = base * Balance.strength(data.potency()); out.accept(Component.translatable(
                     "tooltip.geneticengineering.trait." + t.name().toLowerCase(java.util.Locale.ROOT),
                     t == DeNovo.Trait.SPEED || t == DeNovo.Trait.MINING ? Math.round(v * 100) + "%" : String.format(java.util.Locale.ROOT, "%.1f", v))
-                    .withStyle(ChatFormatting.BLUE)));
-            out.accept(Component.translatable("tooltip.geneticengineering.load", DeNovo.instability(data.composition())).withStyle(ChatFormatting.GOLD));
+                    .withStyle(ChatFormatting.BLUE)); });
+            out.accept(Component.translatable("tooltip.geneticengineering.load", Balance.load(DeNovo.instability(data.composition()), data.potency(), data.promoter(), data.graft())).withStyle(ChatFormatting.GOLD));
         } else {
-            out.accept(Protein.description(data.protein()).copy().withStyle(ChatFormatting.GRAY));
+            out.accept(Protein.description(data.protein(), data.potency()).copy().withStyle(ChatFormatting.GRAY));
         }
         if (data.promoter() != Promoter.CONSTITUTIVE)
             out.accept(Component.translatable("tooltip.geneticengineering.when", Component.translatable("promoter.geneticengineering." + data.promoter().id()))

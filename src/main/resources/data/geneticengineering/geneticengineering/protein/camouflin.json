@@ -1,0 +1,15 @@
+{
+  "tier": 4,
+  "color": 5143899,
+  "source": "geneticengineering:source/camouflin",
+  "sequence": {
+    "stellar": 16,
+    "ender": 32,
+    "crystalline": 32
+  },
+  "instability": 45,
+  "seconds": 1200,
+  "abilities": [
+    "camouflage"
+  ]
+}

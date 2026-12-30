@@ -1,5 +1,6 @@
 {
   "values": [
+    "minecraft:conduit",
     {
       "id": "powah:crystal_nitro",
       "required": false
