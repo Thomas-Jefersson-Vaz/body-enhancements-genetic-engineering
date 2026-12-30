@@ -68,3 +68,19 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xmaxerrs', '500']
 }
 jar { from('LICENSE') }
+
+// Test mod for a real pack, started by tools/pack_test.py. It compiles against the jars of that pack and is never part of the release.
+if (project.hasProperty('packDir')) {
+    sourceSets {
+        packtest { compileClasspath += main.output + main.compileClasspath }
+    }
+    dependencies {
+        packtestCompileOnly fileTree(dir: "${packDir}/mods", includes: ['appliedenergistics2-*.jar', 'enderio-*.jar', 'pipez-*.jar'])
+    }
+    tasks.register('packtestJar', Jar) {
+        destinationDirectory = layout.buildDirectory.dir('packtest') // build.bat copies build/libs to dist
+        archiveBaseName = "${mod_id}-packtest"
+        archiveVersion = ''
+        from sourceSets.packtest.output
+    }
+}
