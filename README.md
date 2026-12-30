@@ -15,7 +15,7 @@ Para instalar, copie o `.jar` para a pasta `mods` da instância do ATM11. Em ser
 
 ## Documentação
 
-- [Guia do jogador](docs/GUIA.md): como jogar, do primeiro dia ao fim do jogo
+- [Guia do jogador](docs/GUIA.md): como jogar, do primeiro dia ao fim do jogo. Com o GuideME instalado, há um livro dentro do jogo
 - [Balanceamento](docs/BALANCEAMENTO.md): curva, fórmulas e tabelas completas
 - [Integração](docs/INTEGRACAO.md): mods do ATM11, automação e como adicionar proteínas por datapack
 - [Funcionalidades essenciais](docs/FUNCIONALIDADES.md): o que toda versão precisa manter e como verificar
@@ -23,6 +23,6 @@ Para instalar, copie o `.jar` para a pasta `mods` da instância do ATM11. Em ser
 
 ## Estado
 
-Versão 0.1.0. Compila no NeoForge 26.1.2, passa nos testes automáticos do servidor e foi testado no cliente dentro do ATM11 1.0.0. O multiplayer **ainda precisa de teste**; veja `CHANGELOG.md`.
+Versão 0.1.1. Compila no NeoForge 26.1.2, passa nos testes automáticos do servidor e foi testado no cliente dentro do ATM11 1.0.0. O multiplayer **ainda precisa de teste**; veja `CHANGELOG.md`.
 
 Licença MIT. Código, texturas e sons originais.

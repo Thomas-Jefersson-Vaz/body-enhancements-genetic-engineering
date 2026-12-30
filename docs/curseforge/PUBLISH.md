@@ -1,6 +1,6 @@
-# Publishing on CurseForge
+# Publishing on CurseForge and Modrinth
 
-Everything the form asks for. The page has to be in English, so this folder has no Portuguese version.
+Everything the forms ask for. The page has to be in English, so this folder has no Portuguese version.
 
 | Field | Value |
 |---|---|
@@ -12,14 +12,22 @@ Everything the form asks for. The page has to be in English, so this folder has 
 | License | MIT |
 | Source | https://github.com/Thomas-Jefersson-Vaz/body-enhancements-genetic-engineering |
 | Issues | https://github.com/Thomas-Jefersson-Vaz/body-enhancements-genetic-engineering/issues |
-| File | `dist/geneticengineering-neoforge-26.1.2-0.1.0.jar` |
+| File | `dist/geneticengineering-neoforge-26.1.2-0.1.1.jar` |
 | Release type | Beta |
 | Game version, loader, Java | 26.1.2, NeoForge, Java 25 |
 | Environment | Client and server |
-| Relations | JEI: optional dependency |
-| Changelog | The 0.1.0 section of `docs/en/CHANGELOG.md` |
+| Relations | JEI and GuideME: optional dependencies |
+| Changelog | The 0.1.1 section of `docs/en/CHANGELOG.md` |
 
 **Images:** upload `images/01` to `07` to the project gallery, then replace each `images/...` path in the description with the address CurseForge gives.
+
+## Modrinth
+
+Project: https://modrinth.com/project/body-enhancements-genetic-engineering. Same name, summary, logo, license, links, file and changelog. What differs:
+
+- **Images:** use the addresses of the Modrinth gallery in the description, not the CurseForge ones.
+- **Dependencies:** JEI and GuideME, both optional.
+- **Tags and content disclosures** unlock only after the first version is uploaded. The disclosures ask about AI: answer that the code, textures and sounds were made with its help.
 
 ## Before publishing
 

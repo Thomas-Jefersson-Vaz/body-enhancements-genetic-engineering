@@ -2,7 +2,7 @@
 
 **12 Organic + 6 Conductive amino acids = Sucrase: 15% faster for 20 minutes.**
 
-Genetic Engineering turns ordinary materials into proteins that change your body. Extract amino acids from food, metals and gems, use them to build one of 19 proteins or invent your own, then inject it. Your genome has limited room, so you choose who you want to be.
+Genetic Engineering turns ordinary materials into proteins that change your body. Extract amino acids from food, metals and gems, use them to build one of 32 proteins or invent your own, then inject it. Your genome has limited room, so you choose who you want to be.
 
 It is the first mod in the **Body Enhancements** series. The balance follows All the Mods 11, from first iron to Unobtainium, and the mod also works without that pack.
 
@@ -17,22 +17,28 @@ It is the first mod in the **Body Enhancements** series. The balance follows All
 
 Tiers 1 and 2 run without power, only 4x slower, so you can start on your first day.
 
-## The 19 proteins
+## The 32 proteins
 
 | Tier | Proteins |
 |---|---|
 | 1 | Ferritin (armor), Sucrase (speed), Keratin (mining), Opsin (night vision), Myoglobin (water breathing) |
 | 2 | Enderin (blink to your crosshair), Ignase (fire immunity, but water hurts), Lacrimin (regeneration), Ferromagnetin (item magnet), Photosynthase (sunlight feeds you) |
-| 3 | Necrosin (damage), Levitin (no fall damage), Draconin (stronger, faster attacks), Fluixin (reach), Sonarin (monsters glow through walls) |
-| 4 | Modin (health, armor and fire immunity), Netherin (toughness and knockback resistance) |
-| 5 | Vibranin (speed, damage and mining) |
-| 6 | Unobtin (creative flight, 20 extra hearts and regeneration) |
+| 3 | Necrosin (damage), Levitin (high jumps, soft falls), Draconin (stronger, faster attacks), Fluixin (reach), Sonarin (monsters glow through walls), Salamandrin (heals you while you burn), Axolotin (heals you in water) |
+| 4 | Modin (health, armor and fire immunity), Netherin (toughness and knockback resistance), Telomerin (saves you from death), Camouflin (monsters barely notice you), Fortunin (luck and experience) |
+| 5 | Vibranin (speed, damage and mining), Hemolysin (your hits heal you), Chitinase (returns melee damage), Auxin (crops around you grow faster), Glidin (glide without an Elytra) |
+| 6 | Unobtin (creative flight and 20 extra hearts), Panacein (heals and blocks harmful effects), Voidin (brings you back from the void), Titanin (up to 75% bigger, with more health and reach), Harmonin (your other proteins weigh less) |
+
+## Better materials, stronger proteins
+
+Every protein has three levels, and the material decides which one you get. Iron makes a level I amino acid, steel makes level II and netherite makes level III. The protein comes out at the level of its weakest amino acid, so a level III protein needs top materials in every slot, plus a better matrix. The recipes ask for harder materials, not for more of them.
 
 ## Fitting it all in one genome
 
-![The genome screen with six proteins](images/03_genome.png)
+![The genome screen with five proteins](images/03_genome.png)
 
-You start with 3 slots and 100 capacity, and six Chaperones raise that to 9 slots and 400. Go over capacity and your body rejects the proteins: first hunger, then weakness and nausea, then damage.
+You start with 3 slots and 100 capacity, and six Genome Expanders raise that to 9 slots and 400. Go over capacity and your body rejects the proteins: first hunger, then weakness and nausea, then damage.
+
+Two ampoules of the same level make the next one, up to level III with enough Genome Expanders. Each level also weighs 50% more.
 
 There are three ways to get more out of the space:
 
@@ -52,7 +58,7 @@ With **Applied Energistics 2**, place a Pattern Provider against the Synthesizer
 
 ![Four crafted ampoules in the terminal](images/06_ae2_terminal.png)
 
-**Pipez** and **Ender IO** lines were tested with items and power. JEI shows every machine recipe with its tier, matrix and energy cost.
+**Pipez** and **Ender IO** lines were tested with items and power. JEI shows every machine recipe with the matrix it needs and its energy cost.
 
 ![Pipez and Ender IO feeding Extractors](images/07_pipes.png)
 
@@ -66,7 +72,7 @@ Proteins, amino acid sources and recipes are data, so a pack can change them wit
 
 - Minecraft **26.1.2** and **NeoForge 26.1.2.126** or newer
 - On a server, install it on the server **and** on every client
-- JEI is optional but recommended
+- Optional but recommended: **JEI** for the recipes, and **GuideME** for the in-game book, which you get with your first Extractor
 
 ## Before you install
 

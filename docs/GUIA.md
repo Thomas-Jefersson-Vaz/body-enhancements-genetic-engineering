@@ -11,12 +11,24 @@
 
 Boas primeiras proteínas: **Sucrase** (velocidade), **Queratina** (mineração) e **Opsina** (visão noturna).
 
+## Níveis
+
+O material define o nível do aminoácido, e a proteína sai no nível do aminoácido **mais fraco**. Os pontinhos no ícone mostram o nível.
+
+| Nível | Exemplos | Matriz no Extrator |
+|---|---|---|
+| I | ferro, cobre, comida, quartzo | a da família |
+| II | aço, ouro, favo de mel, diamante, vara de blaze | pelo menos a I |
+| III | netherita, essência de imperium, cristal do End, bafo do dragão | pelo menos a II |
+
+No Sintetizador, cada nível acima do I pede uma matriz melhor. A Matriz VI faz todos.
+
 ## Genoma
 
 Tecla **N** abre o genoma. A barra fina no canto esquerdo mostra a carga.
 
-- Você começa com 3 slots e 100 de capacidade. Cada **Chaperona** dá +1 slot e +50 de capacidade, para sempre. Use em ordem.
-- Injetar a mesma proteína renova o tempo; não acumula.
+- Você começa com 3 slots e 100 de capacidade. Cada **Expansor de Genoma** dá +1 slot e +50 de capacidade, para sempre. Use em ordem.
+- Injetar a mesma proteína renova o tempo. A partir do segundo Expansor, duas ampolas do mesmo nível fazem o próximo: até II com 2 ou 3 Expansores e até III com 4 ou mais. Só com ampolas I você não passa do II. Cada nível soma 50% aos bônus e à carga. Agache ao injetar para só renovar o tempo.
 - Passar da capacidade causa **rejeição**:
 
 | Carga | Efeito |
@@ -35,7 +47,7 @@ Exemplos: Lacrimina + Vida baixa, Levitina + Queda, Ignase + Queimadura, Draconi
 ## Enxertos
 
 O **Vetor de Enxerto** é aplicado do mesmo jeito e torna a proteína permanente, com 25% a mais de carga. Enxertos sobrevivem à morte (configurável).
-O **Soro Estabilizador** remove as temporárias. A **Purga Genômica** remove tudo, menos as Chaperonas.
+O **Soro Estabilizador** remove as temporárias. A **Purga Genômica** remove tudo, menos os Expansores de Genoma.
 
 ## Inventar proteínas (De Novo)
 

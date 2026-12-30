@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.1.1
+
+### Novo
+
+- Livro dentro do jogo, em português e inglês, quando o GuideME está instalado: primeiros passos, máquinas, aminoácidos, as 32 proteínas, genoma, promotores, De Novo e automação. Você ganha um ao fazer o primeiro Extrator, e pode refazer com um livro e um molde vazio
+- 13 proteínas novas, 32 no total, com pelo menos cinco em cada tier:
+  - Tier 3: Salamandrina cura você em chamas ou na lava, e Axolotina cura você na água
+  - Tier 4: Telomerina salva da morte, Camuflina esconde você dos monstros, Fortunina dá sorte e experiência
+  - Tier 5: Hemolisina cura você ao bater, Quitinase devolve dano, Auxina acelera as plantações, Glidina plana sem Élitro
+  - Tier 6: Panaceína cura e bloqueia efeitos ruins, Voidina traz você de volta do vazio, Titanina deixa você maior e mais forte, Harmonina deixa as outras mais leves
+- Aminoácidos têm nível I, II ou III, conforme o material: ferro dá I, aço dá II, netherita dá III. O JEI mostra uma receita para cada nível
+- Duas ampolas do mesmo nível agora fazem o próximo: até II com 2 Expansores de Genoma e até III com 4. Agache ao injetar para só renovar o tempo. O livro mostra o que cada nível de cada proteína faz
+- Opsina e Ignase ganharam níveis: Opsina II tira Cegueira e Escuridão e a III revela criaturas próximas; com Ignase II a água não machuca, e na III seus golpes põem fogo nos alvos
+- A dica da ampola e a tela do genoma mostram o que a proteína faz no nível dela
+
+### Mudou
+
+- O nível da proteína vem do aminoácido mais fraco usado, e não mais da matriz. Uma proteína III pede materiais como netherita e bafo do dragão. Cada nível também pede uma matriz melhor
+- Matrizes e Expansores de Genoma a partir do II pedem aminoácidos II ou III, e a Matriz III usa barras de netherita
+- As Chaperonas agora se chamam Expansores de Genoma. Os itens que você já tem continuam funcionando
+- Vibranina pesa 100 (era 75). Unobtina pesa 130 (era 110) e não regenera nem limpa efeitos: isso agora é da Panaceína
+- Cada nível de proteína pesa 50% a mais, e não 25%, para acompanhar os bônus. Isso também vale para proteínas II e III que você já tem
+- Levitina: reduz o dano de queda em 50% no nível I, 75% no II e 100% no III, em vez de sempre anulá-lo
+- Uma dose mais fraca não rebaixa mais uma proteína forte, e uma ampola que não faria nada não é gasta
+
+### Corrigido
+
+- JEI: a linha de requisitos dizia "Tier 1, Matriz 0+" para todo metal. Agora diz só o que falta ter: "Sem matriz" ou "Matriz III+", e o custo em FE
+
 ## 0.1.0
 
 - Três máquinas: Extrator, Sequenciador e Sintetizador

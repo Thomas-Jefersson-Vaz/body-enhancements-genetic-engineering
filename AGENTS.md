@@ -6,7 +6,7 @@ O usuário fala português. Documentação e textos do jogo existem em portuguê
 
 ## Estado (30/12/2026)
 
-- Versão 0.1.0 compila; o `.jar` fica em `dist/`
+- Versão 0.1.1 compila; o `.jar` fica em `dist/`
 - `test.bat`: 9 testes do mod passam em servidor real, só com este mod instalado
 - Testado no cliente em 30/12/2026, dentro do ATM11 1.0.0 (instância do Prism "ATM11 - Project Genetics"): telas, HUD, texturas, JEI, proteínas e genoma
 - Nunca testado: multiplayer e a qualidade dos sons (tocam sem erro)
@@ -26,11 +26,12 @@ O usuário fala português. Documentação e textos do jogo existem em portuguê
 
 - `docs/FUNCIONALIDADES.md` lista o que nenhuma versão pode quebrar, incluindo a compatibilidade com AE2, Pipez, Ender IO e JEI. Confira a lista antes de lançar ou portar, e atualize-a quando criar uma funcionalidade essencial
 - Receitas, tags, proteínas, modelos e traduções são gerados: edite `tools/gen_data.py`, não os JSON, e rode de novo
+- O livro do jogo (GuideME, opcional) fica em `assets/geneticengineering/guides`. As páginas são escritas à mão nos dois idiomas (`_pt_br/`), menos `proteins.md`, que `tools/gen_data.py` gera. Se mudar uma mecânica, mude o livro também
 - Texturas e sons vêm de `tools/gen_assets.py`
-- Depois de mudar automação, lados ou JEI, rode `tools/pack_test.py`: ele abre o ATM11 e testa AE2, Pipez e Ender IO. Nunca publique o jar `packtest`
-- Depois de mudar dados, rode `tools/validate.py`. Os testes de `GameTests.java` conferem 19 proteínas e 26 receitas ativas; atualize esses números se mudarem
+- Depois de mudar automação, lados ou JEI, rode `tools/pack_test.py`: ele abre o ATM11 e testa AE2, Pipez, Ender IO e o livro. Nunca publique o jar `packtest`
+- Depois de mudar dados, rode `tools/validate.py`. Os testes de `GameTests.java` conferem 32 proteínas e 26 receitas ativas; atualize esses números se mudarem
 - `core/` não importa nada do Minecraft
-- Potência sem sorte, para não quebrar autocraft
+- Nível sem sorte, para não quebrar autocraft
 - A API é a da 26.1: `Identifier`, `GuiGraphicsExtractor`, `ResourceHandler` e `Transaction`. Exemplos de versões antigas não servem
 
 ## Próximos passos

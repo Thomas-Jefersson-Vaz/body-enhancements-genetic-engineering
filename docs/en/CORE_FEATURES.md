@@ -10,7 +10,7 @@ If an item here stops working, the version is not ready. Changing or removing on
 | Unit tests | `gradlew test` | Formulas (`CoreTest`) |
 | Game tests | `test.bat` or `gradlew runGameTestServer` | Real server, only this mod installed (`GameTests`) |
 | Data | `python tools/validate.py` | References, translations and progression with and without ATM11 |
-| Pack | `python tools/pack_test.py` | AE2, Pipez, Ender IO and the JEI slots inside ATM11 (opens the game for a few minutes and restores the instance) |
+| Pack | `python tools/pack_test.py` | AE2, Pipez, Ender IO, the JEI slots and the book inside ATM11 (opens the game for a few minutes and restores the instance) |
 | Manual | Single player world in the target pack | Screens, player effects and other mods |
 
 ## 1. Compatibility with other mods
@@ -29,7 +29,7 @@ Compatibility is a core feature, not an extra. No other mod is ever required, an
 | C6 | When a face changes, connected pipes notice without being replaced | Manual: change a face with a pipe running |
 | C7 | Auto-eject pushes only results, only through output or open faces, and starts off | `auto_eject` for results and starting off; faces are manual |
 | C8 | Machines accept FE and never give it back | Accepting: `synthesizer_with_power`; giving back is manual |
-| C9 | The same inputs and matrix always give the same result. No luck, or autocrafting breaks | `potencyIsCappedAndDeterministic`, `deNovoIsDefinedByComposition` |
+| C9 | The same inputs and matrix always give the same result. No luck, or autocrafting breaks | `levels_follow_materials`, `deNovoIsDefinedByComposition` |
 | C10 | The Sequence is never consumed by synthesis | `synthesizer_with_power` |
 
 ### Specific mods
@@ -78,29 +78,31 @@ Refined Storage, Modern Dynamics, LaserIO and XNet are expected to work through 
 | F2 | The Sequencer uses the material and a blank template and makes a reusable Sequence | `sequencer` |
 | F3 | The Synthesizer uses a Sequence and amino acids and makes the ampoule | `synthesizer_with_power` |
 | F4 | Up to tier 2, machines work without power, 4x slower. Above that they need FE | `extractor_without_power`; the rest is manual |
-| F5 | A tier N matrix unlocks tier N+1. It also raises speed, power storage, potency and items per operation | `tierOneNeedsNoMatrix`, `energyCurve`, `potencyIsCappedAndDeterministic`; speed and batch are manual |
+| F5 | A tier N matrix unlocks tier N+1. It also raises speed, power storage and items per operation | `tierOneNeedsNoMatrix`, `energyCurve`; speed and batch are manual |
 | F6 | A machine never starts a job whose result does not fit, so nothing is lost | Manual: fill the outputs |
 | F7 | Items, power, progress, auto-eject and sides survive a world reload | `side_modes` for sides and auto-eject; the rest is manual |
 | F8 | Breaking a machine drops everything inside | Manual |
 | F9 | The screen shows progress, power, auto-eject and sides, and shift-click sends each item to a valid slot | Manual |
 | F10 | A stopped machine says why: missing power, matrix, template or Sequence, amino acids or output space. An empty machine only waits | `stop_reasons` for the reasons; the mark and the tooltip are manual |
+| F11 | The material sets the level of the amino acid, and the weakest amino acid sets the level of the protein: netherite gives III, iron only I. A weak matrix waits instead of wasting good amino acids | `levels_follow_materials`, `higherLevelsNeedBetterMatrices`, `data_loads` |
 
 ## 3. Proteins and genome
 
 | # | Must keep working | Check |
 |---|---|---|
-| G1 | The 19 catalogue proteins load, and each one's effects work | `data_loads` for loading; effects are manual |
-| G2 | Injecting adds a temporary protein. The same protein renews the time and does not stack | Manual |
-| G3 | 3 slots and 100 capacity at the start; each Chaperone, in order, gives +1 slot and +50 | Manual |
+| G1 | The 32 catalogue proteins load, and each one's effects work | `data_loads` for loading; `pack_test.py` for the new ones of tiers 4 to 6 and part of tier 3; the rest is manual |
+| G2 | Injecting adds a temporary protein. The same protein renews the time, and two doses of the same level make the next one, up to I, II or III with 0, 2 or 4 Genome Expanders; level I doses alone never reach III, and sneaking only renews. Every level changes something | `ampoules_stack`, `weakDosesNeverReachThree`; injecting with the item is manual |
+| G3 | 3 slots and 100 capacity at the start; each Genome Expander, in order, gives +1 slot and +50 | Manual |
 | G4 | Overload causes rejection in three stages, above 100%, 125% and 150% | `rejectionStages` for the limits; effects are manual |
 | G5 | The seven promoters make a protein act only in their condition, for 40% less load | `promotersAndGraftsChangeLoad` for the load; conditions are manual |
 | G6 | A graft is permanent, costs 25% more load and a temporary dose never replaces it | `promotersAndGraftsChangeLoad` for the load; the rest is manual |
 | G7 | De Novo: two or more families make an invented protein, and the same mix always gives the same one | `deNovoIsDefinedByComposition`, `pointsAreClampedAndStellarAmplifies` |
-| G8 | On death, grafts (configurable) and Chaperones stay, and temporary proteins go. Changing dimension loses nothing | Manual |
-| G9 | The Stabilizer removes temporary proteins; the Purge removes everything except Chaperones | Manual |
+| G8 | On death, grafts (configurable) and Genome Expanders stay, and temporary proteins go. Changing dimension loses nothing | Manual |
+| G9 | The Stabilizer removes temporary proteins; the Purge removes everything except Genome Expanders | Manual |
 | G10 | The genome is the same after saving and loading | `genome_round_trip` |
 | G11 | The server decides everything, including the teleport. The client only reports the key press | Manual, in multiplayer |
 | G12 | Removing the mod leaves no attribute stuck on the player | Manual |
+| G13 | Telomerin and Voidin recharge by world time: dying or leaving the game does not reset the wait, and Telomerin does nothing during rejection. When it saves, the items stay with the player, even with a grave mod | `pack_test.py` for the second death and the items; leaving the game and rejection are manual |
 
 ## 4. Progression and presentation
 
@@ -110,13 +112,14 @@ Refined Storage, Modern Dynamics, LaserIO and XNet are expected to work through 
 | P2 | Every text exists in Portuguese and English | `validate.py` |
 | P3 | Genome screen (N) with load, condition and effect of each protein, teleport (V), load bar, sounds and the config screen | Manual |
 | P4 | Server config controls duration, energy, grafts on death, rejection, teleport range and machine sound | Manual |
+| P5 | **Book (GuideME, optional):** the pages open without errors in both languages, with the numbers of the game, and the first Extractor gives a copy. Without GuideME the mod works the same | `pack_test.py` for the gift and the English pages, `validate.py` for both languages having the same items and links, game tests for GuideME being absent |
 
 ## 5. Saved worlds
 
 Worlds and packs depend on these names. Changing one without a migration deletes items, genomes or settings.
 
 - Mod id `geneticengineering` and every block, item, protein and tag id
-- Item components `protein` and `sequence`, and the player attachment `genome` with its fields
+- Item components `protein`, `sequence` and `level`, and the player attachments `genome` and `cooldowns` with their fields. The Genome Expander keeps the id `chaperone_N`
 - Machine fields `items`, `battery`, `work`, `autoEject` and `sides`, and the slot order: 0 to 5 input, 6 matrix, 7 template or Sequence, 8 to 10 output
 - The order of `Face` and `SideMode`: `sides` stores positions, so **new values only go at the end**
 - The names of families, promoters, abilities and config keys
@@ -128,4 +131,5 @@ Worlds and packs depend on these names. Changing one without a migration deletes
 |---|---|---|---|
 | 2026-12-30 | 0.1.0 | Server with only this mod | All automatic checks pass |
 | 2026-12-30 | 0.1.0 | ATM11 1.0.0, single player | `pack_test.py`: all 9 checks pass. The AE2 pattern is built from the slots JEI gives to encoders, without clicking the transfer button |
+| 2026-12-30 | 0.1.1 | Server with only this mod; ATM11 1.0.0, single player | All automatic checks pass, and all 31 in `pack_test.py`. The book was opened and looked at in both languages |
 | | | **Not checked yet** | The JEI transfer button (M5), M6, M7, a pipe extracting from an extra face (C5), a machine breaking or reloading halfway (F7, F8), a full output (F6), removing the mod (G12), the KubeJS example (M10), multiplayer (G11) and how the sounds sound |

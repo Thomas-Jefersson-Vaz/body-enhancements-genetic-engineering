@@ -7,6 +7,7 @@ Nenhum outro mod é obrigatório. Todo item externo entra como opcional nas tags
 | AE2, Refined Storage, Modern Dynamics, LaserIO, XNet, Pipez | Itens entram pelos slots de entrada e saem só pelos de saída, por qualquer lado ou só pelos que você escolher |
 | Powah, Ender IO, Oritech, Energized Power e outros com FE | Energia por qualquer lado |
 | JEI | Três categorias de receita; proteínas cuja fonte não existe ficam ocultas |
+| GuideME | Livro do mod dentro do jogo; você ganha um ao fazer o primeiro Extrator. Segurar a tecla do GuideME sobre um item do mod abre a página dele |
 | Jade | Mostra energia e itens das máquinas pelo suporte genérico dele |
 | Mystical Agriculture e Agradditions | Essências são a principal fonte orgânica, de 1 a 32 por item |
 | AllTheModium e AllTheTweaks | Tiers 4 a 6, Piglich Heart, Dragon Soul e ATM Star Shard |
@@ -21,7 +22,7 @@ O Sintetizador aceita **uma família por slot**, para os canos não entupirem a 
 O botão de seta ao lado das saídas liga a **ejeção automática**: a máquina empurra o resultado para qualquer bloco vizinho que aceite, como baú, cano ou outra máquina. Vem desligado.
 
 **AE2 com um bloco só:** encoste o Pattern Provider no Sintetizador, deixe a Sequência dentro, ligue a ejeção automática e crie o padrão pelo JEI. O provider entrega os aminoácidos e recebe a ampola de volta, sem Import Bus.
-A potência é fixa, então o resultado é previsível. O JEI mostra a potência I: com uma Matriz que gere potência maior, corrija a ampola no padrão.
+O nível vem dos aminoácidos do padrão, então o resultado é previsível. O JEI tem uma receita para cada nível.
 Use uma máquina por proteína.
 
 ## Lados da máquina
@@ -61,13 +62,17 @@ Funciona também dentro do KubeJS. Nada disso exige recompilar.
 
 `source` é uma tag de item, em `data/meupack/tags/item/fonte_turbina.json`. O nome vem da chave `protein.meupack.turbina`.
 
-Habilidades: `regeneration`, `teleport`, `no_fall`, `magnet`, `photosynthesis`, `sonar`, `hydrophobic`, `cleansing`.
+Habilidades: `regeneration`, `teleport`, `no_fall`, `magnet`, `photosynthesis`, `sonar`, `hydrophobic`, `cleansing`, `fire_healing`, `water_healing`, `clear_sight`, `ignition`, `death_save`, `camouflage`, `experience`, `lifesteal`, `reflection`, `crop_growth`, `glide`, `immunity`, `void_return`, `harmony`.
 
 **Nova fonte de aminoácido**, em `data/geneticengineering/data_maps/item/extraction.json`:
 
 ```json
 { "values": { "meumod:cristal": { "amino": "crystalline", "amount": 4 } } }
 ```
+
+`level` é opcional e vai de 1 a 3: `{"amino": "structural", "amount": 8, "level": 3}`. Sem ele, o aminoácido é de nível I.
+
+Nos atributos de uma proteína, `growth` é quanto o bônus cresce por nível: 0,5 se você não disser nada, 1 para dobrar no II e triplicar no III.
 
 Se só quiser incluir um item em um rendimento que já existe, adicione-o à tag `geneticengineering:extract/<familia>_<rendimento>`.
 

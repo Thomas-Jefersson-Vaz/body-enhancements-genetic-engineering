@@ -7,6 +7,7 @@ No other mod is required. Every external item is optional in the tags.
 | AE2, Refined Storage, Modern Dynamics, LaserIO, XNet, Pipez | Items enter through input slots and leave only through output slots, from any side or only the ones you choose |
 | Powah, Ender IO, Oritech, Energized Power and other FE mods | Power from any side |
 | JEI | Three recipe categories; proteins whose source does not exist stay hidden |
+| GuideME | The mod's book inside the game; you get one with your first Extractor. Holding the GuideME key over one of the mod's items opens its page |
 | Jade | Shows machine power and items through its generic support |
 | Mystical Agriculture and Agradditions | Essences are the main organic source, from 1 to 32 per item |
 | AllTheModium and AllTheTweaks | Tiers 4 to 6, Piglich Heart, Dragon Soul and ATM Star Shard |
@@ -21,7 +22,7 @@ The Synthesizer accepts **one family per slot**, so pipes cannot clog it. The Se
 The arrow button next to the outputs turns on **auto-eject**: the machine pushes its result into any neighbouring block that takes it, such as a chest, a pipe or another machine. It starts switched off.
 
 **AE2 with a single block:** put the Pattern Provider against the Synthesizer, leave the Sequence inside, turn auto-eject on and create the pattern from JEI. The provider delivers the amino acids and gets the ampoule back, with no Import Bus.
-Potency is fixed, so the result is predictable. JEI shows potency I: with a Matrix that gives a higher potency, correct the ampoule in the pattern.
+The level comes from the amino acids in the pattern, so the result is predictable. JEI has one recipe per level.
 Use one machine per protein.
 
 ## Machine sides
@@ -61,13 +62,17 @@ This also works inside KubeJS. Nothing here requires recompiling.
 
 `source` is an item tag, in `data/mypack/tags/item/turbine_source.json`. The name comes from the key `protein.mypack.turbine`.
 
-Abilities: `regeneration`, `teleport`, `no_fall`, `magnet`, `photosynthesis`, `sonar`, `hydrophobic`, `cleansing`.
+Abilities: `regeneration`, `teleport`, `no_fall`, `magnet`, `photosynthesis`, `sonar`, `hydrophobic`, `cleansing`, `fire_healing`, `water_healing`, `clear_sight`, `ignition`, `death_save`, `camouflage`, `experience`, `lifesteal`, `reflection`, `crop_growth`, `glide`, `immunity`, `void_return`, `harmony`.
 
 **New amino acid source**, in `data/geneticengineering/data_maps/item/extraction.json`:
 
 ```json
 { "values": { "mymod:crystal": { "amino": "crystalline", "amount": 4 } } }
 ```
+
+`level` is optional and goes from 1 to 3: `{"amino": "structural", "amount": 8, "level": 3}`. Without it the amino acid is level I.
+
+In the attributes of a protein, `growth` is how much the bonus grows per level: 0.5 unless you say otherwise, 1 to double at II and triple at III.
 
 To add an item to a yield that already exists, add it to the tag `geneticengineering:extract/<family>_<yield>`.
 

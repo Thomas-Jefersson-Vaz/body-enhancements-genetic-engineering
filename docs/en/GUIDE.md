@@ -11,12 +11,24 @@
 
 Good first proteins: **Sucrase** (speed), **Keratin** (mining) and **Opsin** (night vision).
 
+## Levels
+
+The material sets the level of an amino acid, and the protein comes out at the level of its **weakest** amino acid. The pips on the icon show the level.
+
+| Level | Examples | Matrix in the Extractor |
+|---|---|---|
+| I | iron, copper, food, quartz | the one of the family |
+| II | steel, gold, honeycomb, diamond, blaze rod | at least I |
+| III | netherite, imperium essence, end crystal, dragon's breath | at least II |
+
+In the Synthesizer, each level above I needs a better matrix. Matrix VI makes them all.
+
 ## Genome
 
 Press **N** to open your genome. The thin bar on the left edge shows the load.
 
-- You start with 3 slots and 100 capacity. Each **Chaperone** permanently adds 1 slot and 50 capacity. Use them in order.
-- Injecting the same protein again refreshes its timer; it does not stack.
+- You start with 3 slots and 100 capacity. Each **Genome Expander** permanently adds 1 slot and 50 capacity. Use them in order.
+- Injecting the same protein again renews its timer. From the second Expander on, two ampoules of the same level make the next one: up to II with 2 or 3 Expanders and up to III with 4 or more. Level I ampoules alone never pass II. Each level adds 50% to the bonuses and to the load. Sneak while injecting to only renew the timer.
 - Going over capacity causes **rejection**:
 
 | Load | Effect |
@@ -35,7 +47,7 @@ Examples: Lacrimin + Low health, Levitin + Falling, Ignase + Burning, Draconin +
 ## Grafts
 
 The **Graft Vector** is applied the same way and makes the protein permanent, for 25% more load. Grafts survive death (configurable).
-The **Stabilizer Serum** removes temporary proteins. The **Genome Purge** removes everything except Chaperones.
+The **Stabilizer Serum** removes temporary proteins. The **Genome Purge** removes everything except Genome Expanders.
 
 ## Inventing proteins (De Novo)
 
